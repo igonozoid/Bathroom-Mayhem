@@ -8,6 +8,7 @@ Auto-runner 2D lateral para celular, em retrato: Luana precisa atravessar a prai
 - Resolução interna 360 × 640 (pixel visível), janela de 540 × 960 no desktop
 - Visual: 100% desenhado por código, no estilo de IronVeil e HollowVeil
 - Jogável do começo ao fim: abertura com menu e tutorial, corrida de 340 m, vitória no banheiro, derrota por obstáculo ou pressão, reinício por toque
+- Builds de Windows, macOS, Linux e Android pelo GitHub Actions; tag `v*` publica no itch.io
 - Testado no Linux; celular e navegador ainda não testados
 - Branch de trabalho: `visual-codigo` (o `main` guarda o protótipo anterior em sprites)
 

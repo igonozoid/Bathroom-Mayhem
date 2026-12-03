@@ -13,6 +13,7 @@ Mudanças relevantes no projeto e em sua documentação.
 - Documentação atualizada para a direção nova: README, cânone, Art Bible, escopo, tarefas, decisões, distribuição e página do itch.io; planos antigos marcados como históricos.
 - Exportação deixa de empacotar `assets/` e `tools/`.
 - Repositório voltou a ser privado.
+- Builds de Windows, macOS, Linux e Android pelo GitHub Actions, com Release e envio ao itch.io a cada tag `v*`; versão 0.2.0.
 - Abertura com emblema e logo desenhados por código, menu e tutorial; ícone novo.
 - Página do itch.io no padrão de IronVeil e HollowVeil: capa, banner, fundo, emblema, logo, ícone, oito telas, dois GIFs e textos em `docs/itch/`, gerados pelo próprio jogo (`tools/itch/captura.tscn`) e por `docs/itch/make_itch_art.py`.
 - `scenes/main.tscn` e `scripts/main.gd` saíram deste branch; continuam no `main`. Os PNGs em `assets/` não são mais usados pelo jogo.

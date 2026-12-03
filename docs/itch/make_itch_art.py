@@ -178,7 +178,7 @@ def icones():
     fundo.convert("RGB").save(os.path.join(OUT, "icone_1024.png"))
     emblema(512).save(os.path.join(OUT, "emblema_512.png"))
     os.makedirs(os.path.join(ROOT, "icones"), exist_ok=True)
-    for t in (256, 192, 64):
+    for t in (1024, 256, 192, 64):
         fundo.resize((t, t), Image.LANCZOS).convert("RGB").save(os.path.join(ROOT, "icones", f"icone_{t}.png"))
 
 

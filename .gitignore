@@ -36,3 +36,4 @@ local.properties
 
 # Quadros intermediários da arte do itch.io (gerados por tools/itch/captura.tscn)
 docs/itch/quadros/
+build/

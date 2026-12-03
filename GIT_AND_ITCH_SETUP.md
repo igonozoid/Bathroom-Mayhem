@@ -20,7 +20,8 @@ Nunca envie senha, token, chave privada ou arquivo de assinatura pelo chat. Faç
 
 - repositório privado de novo (esteve público por um período);
 - trabalho atual no branch `visual-codigo`; o `main` guarda o protótipo em sprites;
-- Git LFS instalado no Linux e ativado só neste repositório (`git lfs install --local`).
+- Git LFS instalado no Linux e ativado só neste repositório (`git lfs install --local`);
+- builds de Windows, macOS, Linux e Android pelo GitHub Actions, com envio ao itch.io a cada tag `v*` (ver `docs/itch/PAGINA.md`). O script local `tools/publish_itch.sh` fica como alternativa manual.
 
 ## 1. Criar o repositório no GitHub
 

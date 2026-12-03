@@ -12,7 +12,7 @@ Textos e configurações prontos para copiar em **itch.io → Create new project
 | **Project URL** | `bathroom-mayhem-full-pressure` |
 | **Short description / tagline** | Luana tem 340 metros de praia até o banheiro. A pressão só sobe. Um auto-runner de uma mão, todo feito por código. |
 | **Classification** | Games |
-| **Kind of project** | Downloadable (Android e Linux); HTML quando a versão de navegador for testada |
+| **Kind of project** | Downloadable (Windows, macOS, Linux e Android); HTML quando a versão de navegador for testada |
 | **Release status** | In development |
 | **Pricing** | No payments (grátis) — ou "Donate" |
 | **Genre** | Action |
@@ -55,7 +55,9 @@ e troque os dois `src="..."` do HTML pelos endereços que o itch.io gerar.
 
 ### Arquivos para download
 
-Nomes legíveis em **Uploads**: "Bathroom Mayhem — Android (APK)" e "Bathroom Mayhem — Linux".
+O GitHub Actions envia os builds sozinho a cada tag `v*` (veja abaixo). Depois do primeiro
+envio, dê nomes legíveis em **Uploads**: "Bathroom Mayhem — Windows (64 bits)", "— macOS
+(Intel e Apple Silicon)", "— Linux (64 bits)" e "— Android (APK)", e confira a plataforma de cada um.
 
 ---
 
@@ -111,8 +113,10 @@ Everything — characters, scenery, lighting and UI — is drawn in code, with n
 
 ### Instalação / Installation
 
+- **Windows**: extraia e abra `BathroomMayhem.exe` (SmartScreen: *Mais informações → Executar assim mesmo*).
+- **macOS**: clique com o botão direito em *Bathroom Mayhem.app → Abrir* na primeira vez.
+- **Linux**: `./BathroomMayhem.x86_64`
 - **Android**: instale o APK permitindo "apps desconhecidos".
-- **Linux**: `./BathroomMayhem.x86_64` (o `.pck` precisa ficar ao lado).
 
 ### Créditos
 
@@ -120,6 +124,20 @@ Design, código, arte desenhada por código e textos: IGNF Lab, com Claude (Anth
 Feito em Godot 4. Fonte do logo: Noto Serif Display (SIL OFL 1.1).
 
 ---
+
+## Envio automático dos builds (GitHub → itch.io)
+
+O workflow `.github/workflows/build.yml` gera Windows, macOS, Linux e Android em todo push e, a
+cada tag `v*`, publica um Release no GitHub e envia os builds com o **butler** nos canais
+`windows`, `osx`, `linux` e `android`. Configuração única:
+
+1. Variável com o destino (já feita): `gh variable set ITCH_GAME --body "igonoz/bathroom-mayhem-full-pressure"`.
+2. Chave do itch.io como secret (nunca no código): gere em **itch.io → Settings → API keys** e rode
+   `gh secret set BUTLER_API_KEY -R igonozoid/Bathroom-Mayhem` (cole a chave quando pedir).
+3. Publique uma versão: `git tag v0.2.0 && git push origin v0.2.0`.
+
+Sem os secrets de assinatura Android (`ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_ALIAS`,
+`ANDROID_KEYSTORE_PASSWORD`), o APK sai em modo de depuração, que instala normalmente por sideload.
 
 ## Como refazer as imagens
 

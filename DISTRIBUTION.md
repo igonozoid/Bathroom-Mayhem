@@ -12,27 +12,33 @@ Atualizado em: 2026-12-02
 
 O GitHub não deve conter credenciais, keystores ou senhas.
 
-## Presets
+## Builds pelo GitHub
 
-- `Linux Test`: executável ELF com `.pck` ao lado.
-- `Android Test APK`: ARM64, retrato.
+O workflow `.github/workflows/build.yml` exporta, a cada push em `main` ou `visual-codigo`:
 
-Os dois excluem `assets/`, `tools/` e `_original/`, que o jogo não usa.
+| Preset | Saída |
+| --- | --- |
+| `Linux` | `BathroomMayhem.x86_64` (arquivo único, `.pck` embutido) |
+| `Windows Desktop` | `BathroomMayhem.exe` (arquivo único) |
+| `macOS` | `Bathroom Mayhem.app` universal (Intel e Apple Silicon), sem assinatura da Apple |
+| `Android` | APK ARM; de depuração enquanto não houver keystore de release nos secrets |
 
-## Geração pela linha de comando
+Os builds ficam como artefato da execução. Numa tag `v*`, viram um Release no GitHub e vão ao
+itch.io pelo butler (ver `docs/itch/PAGINA.md`).
 
-Na raiz do projeto:
+Os presets excluem `assets/`, `docs/`, `references/`, `tools/` e `_original/`.
+
+## Geração local
 
 ```bash
-mkdir -p builds/linux
-godot --headless --path . --export-debug "Linux Test" builds/linux/BathroomMayhem.x86_64
+godot --headless --path . --export-release "Linux" build/linux/BathroomMayhem.x86_64
 ```
 
-O arquivo `BathroomMayhem.pck` precisa ficar ao lado do executável.
+Precisa dos templates de exportação do Godot 4.7.2. Android exige também SDK e Java configurados no editor.
 
 ## Roteiro mínimo de teste
 
-- [ ] Executável abre fora do editor, em retrato.
+- [ ] Executável abre fora do editor, em retrato (Windows, macOS, Linux e Android).
 - [ ] Luana corre sozinha para a direita, no terço esquerdo da tela.
 - [ ] Toque curto dá pulo baixo; segurar dá pulo alto.
 - [ ] Arrastar para baixo desliza, inclusive começando no ar.
