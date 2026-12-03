@@ -134,7 +134,7 @@ cada tag `v*`, publica um Release no GitHub e envia os builds com o **butler** n
 1. Variável com o destino (já feita): `gh variable set ITCH_GAME --body "igonoz/bathroom-mayhem-full-pressure"`.
 2. Chave do itch.io como secret (nunca no código): gere em **itch.io → Settings → API keys** e rode
    `gh secret set BUTLER_API_KEY -R igonozoid/Bathroom-Mayhem` (cole a chave quando pedir).
-3. Publique uma versão: `git tag v0.2.0 && git push origin v0.2.0`.
+3. Publique uma versão: `git tag v0.3.0 && git push origin v0.3.0`.
 
 Sem os secrets de assinatura Android (`ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_ALIAS`,
 `ANDROID_KEYSTORE_PASSWORD`), o APK sai em modo de depuração, que instala normalmente por sideload.
