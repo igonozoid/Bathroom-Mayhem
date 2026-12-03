@@ -16,6 +16,12 @@ Primeiro push concluído em 2026-09-19, commit `c0722dd`.
 
 Nunca envie senha, token, chave privada ou arquivo de assinatura pelo chat. Faça login apenas nas páginas e ferramentas oficiais.
 
+## Estado em 2026-12-02
+
+- repositório privado de novo (esteve público por um período);
+- trabalho atual no branch `visual-codigo`; o `main` guarda o protótipo em sprites;
+- Git LFS instalado no Linux e ativado só neste repositório (`git lfs install --local`).
+
 ## 1. Criar o repositório no GitHub
 
 > Concluído. As instruções abaixo permanecem como referência para novos computadores.

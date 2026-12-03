@@ -1,6 +1,6 @@
 # Cânone do projeto
 
-Atualizado em: 2026-09-19
+Atualizado em: 2026-12-02
 
 Este documento prevalece sobre protótipos temporários ou textos antigos que o contradigam.
 
@@ -8,14 +8,13 @@ Este documento prevalece sobre protótipos temporários ou textos antigos que o 
 
 - **Franquia:** Bathroom Mayhem
 - **Capítulo 1:** Full Pressure
-- **Engine:** Godot 4.7
+- **Engine:** Godot 4.7, renderizador Compatibility
 - **Plataforma de teste atual:** Linux x86-64
-- **Plataforma futura:** Android
+- **Plataformas futuras:** Android e navegador
 - **Orientação:** retrato, mobile-first
-- **Referência visual:** 1080 × 1920
-- **Resolução lógica do projeto:** 540 × 960
+- **Resolução interna:** 360 × 640, ampliada sem filtro (pixel visível); câmera com zoom para manter a física em 540 × 960
 - **Gênero:** auto-runner/plataforma 2D de visão lateral
-- **Stage inicial:** Beach Run
+- **Stage inicial:** Beach Run, ao entardecer
 - **Protagonista:** Luana
 
 ## Premissa
@@ -26,46 +25,58 @@ Luana marcou um encontro na praia, sofre uma emergência intestinal e precisa al
 
 `RUN → JUMP → SLIDE → DODGE → COLLECT → MANAGE PRESSURE → CAUSE MAYHEM → REACH TOILET`
 
-Luana corre automaticamente e continuamente para a direita. O jogador não controla direção horizontal nem usa joystick virtual.
+Luana corre automaticamente para a direita. O jogador não controla direção horizontal nem usa joystick virtual.
 
 ## Controles de uma mão
 
-- toque curto: pulo;
-- toque e segurar: pulo mais alto;
-- swipe para baixo: agachar/deslizar;
-- duplo toque: habilidade especial `Controlled Relief`;
+- toque curto: pulo baixo;
+- toque segurado: pulo alto;
+- arrastar para baixo: deslizar (no ar, derruba Luana e o deslize começa ao tocar o chão);
+- toque duplo: `Controlled Relief`;
 - toque na tela de resultado: reinício imediato.
 
-Teclado existe apenas para desenvolvimento:
+Teclado, para desenvolvimento:
 
-- espaço: pulo/segurar;
-- seta para baixo: slide;
-- tecla especial a definir: `Controlled Relief`;
+- espaço ou seta para cima: pulo (segurar = mais alto);
+- seta para baixo: deslizar;
+- `F`: `Controlled Relief`;
 - `R`: reinício.
 
 ## Câmera
 
-Luana permanece no terço inferior/esquerdo da tela vertical. O mundo se desloca para a esquerda, deixando espaço visível à frente e acima.
+Luana fica no terço esquerdo da tela vertical, na metade inferior. O mundo se desloca para a esquerda, deixando espaço visível à frente e acima.
 
 ## Sistemas centrais
 
 ### Pressure
 
-`CALM → PRESSURE → URGENT → PANIC → CODE BROWN → FAIL`
+`CALMA → PRESSÃO → URGENTE → PÂNICO → CODE BROWN`
 
-Pressure altera postura, animação, áudio, velocidade e controle.
+Começa em 16 e sobe 5,9 por segundo. Em 100, Luana cai (derrota "CODE BROWN!"). A pressão acelera a corrida, muda a expressão e, perto do fim, distorce as bordas da imagem.
 
-### Mayhem Combo
+### Itens
 
-Reações em cadeia entre Luana, NPCs, animais e objetos. O caos é pontuação e espetáculo, não apenas punição.
+- papel higiênico: −4 de pressão e +1 papel;
+- água de coco: −12;
+- café: +14.
 
-### Dignity
+### Obstáculos
 
-Pontuação humorística secundária. Não funciona como vida.
+- castelo de areia, cachorro e banhista deitado: pular;
+- gaivota em voo baixo: deslizar ou pulo alto.
 
 ### Controlled Relief
 
-Habilidade de Luana: reduz parcialmente Pressure, diminui Dignity e provoca reações/Mayhem ao redor.
+Reduz 24 de pressão, custa 9 de Dignity e recarrega em 3 s. Espanta banhistas e gaivotas próximos; cada um soma Mayhem.
+
+### Dignity e Mayhem
+
+Pontuação humorística, mostrada no fim. Não funcionam como vida.
+
+### Fim de partida
+
+- banheiro a 340 m (50 px = 1 m): vitória "SANTO TRONO!";
+- obstáculo ou Code Brown: Luana cai e a praia reage (banhistas correm, vomitam ou choram; gaivotas fogem).
 
 ## Pilares
 
@@ -77,16 +88,8 @@ Habilidade de Luana: reduz parcialmente Pressure, diminui Dignity e provoca rea�
 6. Sessões curtas e rejogáveis.
 7. O corpo de Luana nunca é a piada; a situação é.
 
-## MVP de sete dias
+## Estado do MVP
 
-- Luana;
-- uma sequência curta de Beach Run;
-- auto-run;
-- pulo variável e slide;
-- Pressure funcional;
-- papel higiênico, água e café;
-- obstáculos simples e ao menos um NPC;
-- um fail;
-- um banheiro/success;
-- reinício rápido;
-- executável Linux testável fora do editor; Android permanece adiado.
+Feito: auto-run, pulo variável, deslize, Pressure, alívio, papel, água e café, quatro obstáculos, banhistas que reagem, banheiro com vitória, derrota, recorde e reinício por toque.
+
+Falta: abertura, menu e tutorial; áudio; teste em celular; exportação e publicação.

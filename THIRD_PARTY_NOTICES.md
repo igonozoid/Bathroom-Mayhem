@@ -1,6 +1,6 @@
 # Créditos e componentes de terceiros
 
-Atualizado em: 2026-09-19
+Atualizado em: 2026-12-02
 
 ## Engine e ferramentas
 
@@ -10,7 +10,7 @@ Atualizado em: 2026-09-19
 
 ## Conteúdo do jogo
 
-Até esta revisão, os assets integrados ao protótipo foram criados especificamente para o projeto. Antes de publicar uma build, registrar aqui qualquer fonte, fonte tipográfica, áudio, plugin, imagem ou código de terceiros realmente incluído no APK.
+O jogo é desenhado por código criado para o projeto. O shader de pós-processamento (`gfx/post.gdshader`) e a luz 2D (`gfx/luz.gd`) vêm de HollowVeil, do mesmo autor. O texto da interface usa a fonte padrão do Godot (Open Sans, licença SIL OFL 1.1). Antes de publicar uma build, registrar aqui qualquer fonte, fonte tipográfica, áudio, plugin, imagem ou código de terceiros realmente incluído no APK.
 
 > Este arquivo é um registro operacional, não substitui a cópia das licenças exigidas por cada componente distribuído.
 

@@ -10,6 +10,9 @@ Mudanças relevantes no projeto e em sua documentação.
 - Luana redesenhada com corpo atlético e rabo de cavalo; fica no terço esquerdo da tela.
 - Mecânicas trazidas do protótipo anterior: pulo curto e longo, deslize (o gesto agora cancela o pulo), pressão, alívio por toque duplo, papel, água de coco, café, castelo, cachorro, banhista, gaivota e banheiro a 340 m.
 - Placar com distância, recorde salvo, dignidade, papel e caos; reinício por toque.
+- Documentação atualizada para a direção nova: README, cânone, Art Bible, escopo, tarefas, decisões, distribuição e página do itch.io; planos antigos marcados como históricos.
+- Exportação deixa de empacotar `assets/` e `tools/`.
+- Repositório voltou a ser privado.
 - `scenes/main.tscn` e `scripts/main.gd` saíram deste branch; continuam no `main`. Os PNGs em `assets/` não são mais usados pelo jogo.
 
 ## 2026-09-18

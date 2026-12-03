@@ -1,5 +1,7 @@
 # Plano de arte — Prólogo jogável
 
+> **Documento histórico.** Descreve a direção em sprites do protótipo anterior (branch `main`). Desde 2026-12-02, a direção vigente está em [CANON.md](CANON.md) e [ART_BIBLE.md](ART_BIBLE.md).
+
 Atualizado em: 2026-09-19
 
 ## Direção adotada

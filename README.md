@@ -1,34 +1,51 @@
 # Bathroom Mayhem
 
-Projeto em Godot com uma janela de **7 dias** para produzir uma primeira versão publicável.
+Auto-runner 2D lateral para celular, em retrato: Luana precisa atravessar a praia e chegar ao banheiro antes que a pressão vença.
 
 ## Estado atual
 
-- Engine: Godot 4.7 stable (portable)
-- Plataforma de teste: Linux x86-64; layout em retrato, resolução lógica 540 × 960
-- Conceito: auto-runner/plataforma 2D lateral com controles por gesto
-- Marco atual: reconstrução do vertical slice para executável Linux de teste
-- Distribuição atual: executável local Linux; GitHub privado preserva código e histórico
+- Engine: Godot 4.7 stable, renderizador Compatibility
+- Resolução interna 360 × 640 (pixel visível), janela de 540 × 960 no desktop
+- Visual: 100% desenhado por código, no estilo de IronVeil e HollowVeil
+- Jogável do começo ao fim: corrida de 340 m, vitória no banheiro, derrota por obstáculo ou pressão, reinício por toque
+- Testado no Linux; celular e navegador ainda não testados
+- Branch de trabalho: `visual-codigo` (o `main` guarda o protótipo anterior em sprites)
+
+## Como rodar
+
+```bash
+godot --path .
+```
+
+Toque/clique ou espaço: pular (segurar = mais alto) · arrastar para baixo ou seta para baixo: deslizar · toque duplo ou `F`: alívio · `R`: reiniciar.
+
+## Estrutura
+
+| Arquivo | Função |
+| --- | --- |
+| `fase_praia.tscn` | cena principal |
+| `luana.gd` | movimento, controles, pressão e desenho da Luana |
+| `gerenciador_praia.gd` | obstáculos, itens, banhistas, gaivotas e banheiro |
+| `fundo_praia.gd` | praia ao entardecer em camadas, com luzes |
+| `manchas.gd` | gotas e manchas que ficam na areia |
+| `placar.gd` | HUD, recorde e tela de fim |
+| `gfx/` | luz 2D e pós-processamento (shader do HollowVeil) |
+| `assets/` | sprites do protótipo anterior; não são usados pelo jogo |
 
 ## Documentação
 
 - [Cânone do projeto](CANON.md)
+- [Art Bible](ART_BIBLE.md)
 - [Escopo](SCOPE.md)
-- [Plano de 7 dias](PLAN_7_DAYS.md)
 - [Tarefas](TASKS.md)
 - [Decisões](DECISIONS.md)
 - [Histórico de mudanças](CHANGELOG.md)
-- [Distribuição de testes](DISTRIBUTION.md)
 - [Portões de qualidade](QUALITY_GATES.md)
-- [Art Bible](ART_BIBLE.md)
-- [Reinício da produção visual](ART_PIPELINE_RESET.md)
-- [Plano de arte do prólogo](PROLOGUE_ART_PLAN.md)
-- [Manifesto de assets](ASSET_MANIFEST.md)
-- [Entrada de referências do chat 00](references/from_chat_00/README.md)
+- [Distribuição de testes](DISTRIBUTION.md)
 - [Configuração do GitHub e itch.io](GIT_AND_ITCH_SETUP.md)
 - [Rascunho da página do itch.io](ITCH_PAGE.md)
 - [Créditos e componentes de terceiros](THIRD_PARTY_NOTICES.md)
+- [Manifesto de assets (arquivo)](ASSET_MANIFEST.md)
+- [Entrada de referências do chat 00](references/from_chat_00/README.md)
 
-## Regra da sprint
-
-Tudo o que não for indispensável para uma experiência curta, compreensível, estável e exportável fica fora da primeira versão.
+Documentos históricos, superados pela direção atual: [plano de 7 dias](PLAN_7_DAYS.md), [recuperação](RECOVERY_PLAN.md), [reinício da produção visual](ART_PIPELINE_RESET.md), [plano de arte do prólogo](PROLOGUE_ART_PLAN.md) e [especificação de animação](CHARACTER_ANIMATION_SPEC.md).

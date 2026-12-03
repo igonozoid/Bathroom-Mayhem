@@ -23,15 +23,15 @@ Regra permanente: nenhum marco avança apenas porque compilou. Antes de continua
 - limitações não resolvidas explicitamente registradas;
 - inspeção visual realizada para mudanças visuais.
 
-## Captura local de QA
+## Verificação local
 
-O jogo possui um argumento exclusivo para gerar uma captura do viewport usando o renderizador gráfico real:
+Checar scripts e cena sem abrir janela:
 
 ```bash
-./godot_bin/Godot_v4.7-stable_linux.x86_64 --path . -- --capture-preview
+godot --headless --path . --quit-after 300
 ```
 
-A captura é gravada em `/tmp/bathroom-mayhem-preview.png`. Esse modo não é acionado durante execução normal ou no APK.
+A saída não pode ter `ERROR` nem `SCRIPT ERROR`. Mudança visual exige rodar com janela (`godot --path .`) e olhar: o modo headless não desenha.
 
 ## Limite atual
 

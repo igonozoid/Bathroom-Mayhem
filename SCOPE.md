@@ -1,53 +1,45 @@
 # Escopo da versão publicável
 
-Atualizado em: 2026-09-18
+Atualizado em: 2026-12-02
 
 ## Objetivo
 
-Entregar em 7 dias uma versão curta e publicável de Bathroom Mayhem. O jogo deve iniciar, comunicar sua proposta rapidamente, permitir concluir ou perder uma partida e oferecer uma forma clara de reiniciar ou sair.
+Uma versão curta e publicável de Bathroom Mayhem: o jogo inicia, comunica a proposta rapidamente, permite vencer ou perder e oferece reinício claro.
 
-## Alvo mobile
+## Alvo
 
-- Plataforma de teste provisória: Linux x86-64; Android permanece um alvo futuro.
-- Orientação: retrato.
-- Resolução lógica: 540 × 960, proporção-base 9:16.
-- Adaptação: conteúdo expandido para outras proporções, mantendo HUD ancorado nas bordas.
+- Plataforma de teste: Linux x86-64; depois Android e navegador.
+- Orientação: retrato, resolução interna 360 × 640.
 - Gameplay: auto-runner 2D lateral; Luana corre sempre para a direita.
-- Controles: toque curto, toque segurado, swipe para baixo e duplo toque; sem joystick virtual.
-- Teclado: disponível apenas para desenvolvimento no desktop.
-- Margem segura mínima: 18–24 px lógicos para barras, cantos e recortes de tela.
-
-## Direção confirmada
-
-Luana atravessa a praia em uma corrida desesperada até um banheiro. O objetivo é administrar Pressure, desviar ou interagir com pessoas/obstáculos, coletar recursos e alcançar o banheiro. Pressure máxima provoca fail. O vertical slice deve durar pouco, reiniciar imediatamente e testar primeiro o prazer do movimento e a vontade de tentar novamente.
+- Controles: toque curto, toque segurado, arrastar para baixo e toque duplo; sem joystick.
+- Teclado: apenas para desenvolvimento no desktop.
+- Margem segura: 18 px lógicos para HUD.
 
 ## Critérios mínimos de publicação
 
 - [ ] Executa na plataforma-alvo sem depender do editor.
-- [ ] Fluxo completo: início, gameplay, fim e reinício.
-- [ ] Controles são apresentados ao jogador.
-- [ ] Não há bloqueios conhecidos no caminho principal.
-- [ ] Interface permanece legível em 9:16, 19.5:9 e 20:9.
-- [ ] Controles por toque funcionam sem depender de teclado.
-- [ ] Não existe controle horizontal manual ou joystick no gameplay.
-- [ ] Auto-run, pulo variável, slide e habilidade especial funcionam em execução Linux fora do editor.
-- [ ] HUD respeita margens seguras em aparelhos com recorte de tela.
-- [ ] Áudio possui controles adequados, se incluído.
-- [ ] Créditos e licenças de assets estão registrados.
-- [ ] Build final foi testada fora da pasta do projeto.
-- [ ] Página de publicação possui descrição, imagens e instruções.
+- [ ] Fluxo completo com abertura: início, gameplay, fim e reinício.
+- [x] Fluxo de partida: gameplay, vitória ou derrota e reinício.
+- [x] Controles apresentados ao jogador (aviso no começo da corrida).
+- [x] Não há bloqueios conhecidos no caminho principal.
+- [ ] Interface legível em 9:16, 19.5:9 e 20:9.
+- [ ] Controles por toque testados em aparelho real.
+- [x] Sem controle horizontal manual ou joystick.
+- [x] Auto-run, pulo variável, deslize e alívio funcionam no Linux.
+- [ ] HUD respeita recortes de tela em aparelho real.
+- [ ] Áudio com controle de volume, se incluído.
+- [ ] Créditos e licenças registrados para a build final.
+- [ ] Build final testada fora da pasta do projeto.
+- [ ] Página de publicação com descrição, imagens e instruções.
 
 ## Fora do escopo por padrão
-
-Entram somente mediante troca explícita por outra entrega:
 
 - multiplayer;
 - contas, servidor ou ranking on-line;
 - múltiplos modos de jogo;
 - narrativa extensa;
-- grande variedade de fases, personagens ou inimigos;
-- sistemas persistentes complexos;
-- suporte a várias plataformas no primeiro lançamento;
+- várias fases ou personagens jogáveis;
+- sistemas persistentes além do recorde;
 - polimento que não afete clareza, estabilidade ou publicação.
 
 ## Definition of Done
