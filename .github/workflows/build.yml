@@ -122,6 +122,17 @@ jobs:
           fi
           test -s "$B/android/BathroomMayhem.apk"
 
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bathroom-mayhem-builds
+          path: build/dist/*
+
+      - name: Publicar Release (tags v*)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: build/dist/*
+
       - name: Publicar no itch.io (tags v*)
         # Precisa do secret BUTLER_API_KEY e da variável ITCH_GAME (usuario/jogo).
         # Sem eles, o passo é pulado.
@@ -148,14 +159,3 @@ jobs:
           ./butler_bin/butler push "$B/linux" "$ITCH_GAME:linux" --userversion "$VERSION" --if-changed
           ./butler_bin/butler push "$B/itch_macos" "$ITCH_GAME:osx" --userversion "$VERSION" --if-changed
           ./butler_bin/butler push "$B/itch_android" "$ITCH_GAME:android" --userversion "$VERSION" --if-changed
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: bathroom-mayhem-builds
-          path: build/dist/*
-
-      - name: Publicar Release (tags v*)
-        if: startsWith(github.ref, 'refs/tags/v')
-        uses: softprops/action-gh-release@v2
-        with:
-          files: build/dist/*
