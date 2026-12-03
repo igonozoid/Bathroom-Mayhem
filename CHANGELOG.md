@@ -16,7 +16,8 @@ Mudanças relevantes no projeto e em sua documentação.
 - Builds de Windows, macOS, Linux e Android pelo GitHub Actions, com Release e envio ao itch.io a cada tag `v*`; versão 0.2.0.
 - Abertura com emblema e logo desenhados por código, menu e tutorial; ícone novo.
 - Página do itch.io no padrão de IronVeil e HollowVeil: capa, banner, fundo, emblema, logo, ícone, oito telas, dois GIFs e textos em `docs/itch/`, gerados pelo próprio jogo (`tools/itch/captura.tscn`) e por `docs/itch/make_itch_art.py`.
-- `scenes/main.tscn` e `scripts/main.gd` saíram deste branch; continuam no `main`. Os PNGs em `assets/` não são mais usados pelo jogo.
+- `scenes/main.tscn` e `scripts/main.gd` saíram do jogo; o protótipo em sprites fica no histórico.
+- Material dos chats de conceito (`references/`), artes antigas (`assets/`) e o manifesto delas saíram do repositório; ficam só na máquina do autor.
 
 ## 2026-09-18
 
@@ -64,11 +65,10 @@ Mudanças relevantes no projeto e em sua documentação.
 ### Adicionado
 
 - `CANON.md` como fonte de verdade local;
-- `references/from_chat_00/` para receber o material exportado do chat de conceito sem importação pelo Godot.
-- arquivo bruto do chat 00 com 19 páginas, 95 turnos, 10 anexos e 11 gerações visuais;
+- pasta local de referências do conceito, sem importação pelo Godot;
 - pranchas recuperadas de Luana, Zaya, Rebecca, Nina e Theo organizadas como referências canônicas;
 - manifesto e hashes SHA-256 para auditoria do arquivo.
-- auditoria das 45 imagens adicionadas manualmente ao arquivo do chat 00;
+- auditoria das imagens de referência do conceito;
 - catálogo visual por imagem com separação entre cânone, conceito, estudo, referência narrativa, contradição e duplicata;
 - identificação de 44 conteúdos únicos, uma duplicata exata e versões contraditórias de Rebecca/Aurora;
 - seleção explícita das referências que podem orientar o vertical slice de sete dias.
@@ -93,7 +93,7 @@ Mudanças relevantes no projeto e em sua documentação.
 - pulo curto e prolongado agora usam impulso, sustentação e sprites diferentes.
 - fluxo de PC cobre splash, menu, tutorial, reinício e gameplay com Enter/Espaço, seta para baixo, F e R.
 - força e sustentação de pulo aumentadas para superar obstáculos com margem legível.
-- arquivo histórico do chat 00 organizado em `references/from_chat_00/source_images/`, sem arquivos PNG soltos na raiz.
+- referências do conceito organizadas por pasta, sem arquivos PNG soltos na raiz.
 - versão de APK reclassificada como protótipo técnico, não candidata à publicação, por falta de coesão visual e revisão em tela real.
 - cenário Beach Run V2 e turista V2 integrados para substituir fundo vazio e obstáculo desenhado em código.
 

@@ -112,13 +112,6 @@ cd Bathroom-Mayhem && godot --path .
 
 Ou abra o Godot, clique em **Importar** e escolha `project.godot`.
 
-As artes antigas em `assets/` e `references/` usam Git LFS e não são usadas pelo jogo. Para clonar
-sem elas:
-
-```bash
-GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/igonozoid/Bathroom-Mayhem.git
-```
-
 ### Estrutura
 
 | Arquivo | Função |

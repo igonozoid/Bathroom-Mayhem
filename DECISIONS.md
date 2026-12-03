@@ -51,7 +51,7 @@ Este arquivo registra decisões que alteram escopo, arquitetura, prazo ou aprese
 ### 2026-09-19 — Restaurar o auto-runner canônico
 
 - **Decisão:** Luana corre automaticamente para a direita em visão lateral; remover movimentação livre e joystick virtual.
-- **Motivo:** esta é a direção definida no chat de conceito e necessária para controle confortável com uma mão.
+- **Motivo:** esta é a direção definida no conceito e necessária para controle confortável com uma mão.
 - **Impacto:** o protótipo top-down atual e seu APK ficam obsoletos; código, cena e testes precisam ser reconstruídos para tap/hold/swipe/duplo toque.
 - **Revisitar:** somente se um playtest físico demonstrar problema estrutural.
 
@@ -59,7 +59,7 @@ Este arquivo registra decisões que alteram escopo, arquitetura, prazo ou aprese
 
 - **Decisão:** substituir os sprites em PNG por desenho 100% em código, com luz 2D, pós-processamento e resolução interna 360 × 640.
 - **Motivo:** dar ao jogo a mesma identidade visual dos outros jogos do autor.
-- **Impacto:** `assets/` deixa de ser usado pelo jogo e fica como arquivo; Art Bible reescrita.
+- **Impacto:** `assets/` deixa de ser usado pelo jogo e sai do repositório; Art Bible reescrita.
 - **Revisitar:** não.
 
 ### 2026-12-02 — Luana atlética
@@ -86,6 +86,13 @@ Este arquivo registra decisões que alteram escopo, arquitetura, prazo ou aprese
 ### 2026-12-02 — Versão principal e repositório
 
 - **Decisão:** a versão principal é a do branch `visual-codigo`; o `main` guarda o protótipo em sprites. O repositório voltou a ser privado.
-- **Motivo:** escolha do autor; o repositório estava público com o histórico do chat de conceito.
+- **Motivo:** escolha do autor.
 - **Impacto:** trabalho novo vai para `visual-codigo`.
 - **Revisitar:** quando o branch for integrado ao `main`.
+
+### 2026-12-03 — Só o necessário no repositório
+
+- **Decisão:** o repositório é público e guarda só o que o jogo e sua documentação precisam. Material dos chats de conceito e artes antigas ficam fora do GitHub e do itch.io.
+- **Motivo:** escolha do autor.
+- **Impacto:** `references/`, `assets/` e `ASSET_MANIFEST.md` saíram do Git e estão no `.gitignore`.
+- **Revisitar:** não.

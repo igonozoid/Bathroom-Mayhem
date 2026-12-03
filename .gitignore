@@ -37,3 +37,8 @@ local.properties
 # Quadros intermediários da arte do itch.io (gerados por tools/itch/captura.tscn)
 docs/itch/quadros/
 build/
+
+# Só local: material dos chats de conceito e artes antigas, que o jogo não usa
+references/
+assets/
+ASSET_MANIFEST.md
