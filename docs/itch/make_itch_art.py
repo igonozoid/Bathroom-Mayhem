@@ -198,7 +198,15 @@ def gifs():
         imgs[0].save(os.path.join(OUT, nome + ".gif"), save_all=True, append_images=imgs[1:], duration=50, loop=0, optimize=True)
 
 
+def paisagens():
+    """Telas largas para o README, na escala do jogo (2x, pixel visível)."""
+    for nome, saida in (("fundo_paisagem_1", "paisagem_corrida"), ("fundo_paisagem_wc", "paisagem_banheiro")):
+        img = Image.open(os.path.join(Q, nome + ".png")).convert("RGB")
+        img.resize((img.width * 2, img.height * 2), Image.NEAREST).save(os.path.join(OUT, saida + ".png"))
+
+
 os.makedirs(OUT, exist_ok=True)
+paisagens()
 capa()
 banner()
 fundo()

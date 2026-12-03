@@ -10,7 +10,7 @@ Mudanças relevantes no projeto e em sua documentação.
 - Luana redesenhada com corpo atlético e rabo de cavalo; fica no terço esquerdo da tela.
 - Mecânicas trazidas do protótipo anterior: pulo curto e longo, deslize (o gesto agora cancela o pulo), pressão, alívio por toque duplo, papel, água de coco, café, castelo, cachorro, banhista, gaivota e banheiro a 340 m.
 - Placar com distância, recorde salvo, dignidade, papel e caos; reinício por toque.
-- Documentação atualizada para a direção nova: README, cânone, Art Bible, escopo, tarefas, decisões, distribuição e página do itch.io; planos antigos marcados como históricos.
+- Documentação atualizada para a direção nova: README, cânone, Art Bible, escopo, tarefas, decisões, distribuição e página do itch.io; planos antigos da fase em sprites removidos.
 - Exportação deixa de empacotar `assets/` e `tools/`.
 - Repositório voltou a ser privado.
 - Builds de Windows, macOS, Linux e Android pelo GitHub Actions, com Release e envio ao itch.io a cada tag `v*`; versão 0.2.0.
@@ -25,7 +25,6 @@ Mudanças relevantes no projeto e em sua documentação.
 
 - estrutura inicial de documentação;
 - escopo provisório para uma versão publicável;
-- plano de produção em 7 dias;
 - backlog priorizado;
 - registro de decisões.
 - projeto Godot 4.7 editável com cena principal e script de gameplay;
@@ -71,7 +70,7 @@ Mudanças relevantes no projeto e em sua documentação.
 - auditoria das imagens de referência do conceito;
 - catálogo visual por imagem com separação entre cânone, conceito, estudo, referência narrativa, contradição e duplicata;
 - identificação de 44 conteúdos únicos, uma duplicata exata e versões contraditórias de Rebecca/Aurora;
-- seleção explícita das referências que podem orientar o vertical slice de sete dias.
+- seleção explícita das referências que podem orientar o vertical slice.
 - configuração inicial de Git/Git LFS com exclusão da engine portátil, builds e segredos;
 - licença proprietária e registro inicial de componentes de terceiros;
 - rascunho completo da página de teste no itch.io;
@@ -99,5 +98,4 @@ Mudanças relevantes no projeto e em sua documentação.
 
 ### Alterado
 
-- objetivo do projeto passou a ser uma versão publicável em 7 dias;
 - conceito anterior foi marcado para revisão após uma mudança drástica de direção.

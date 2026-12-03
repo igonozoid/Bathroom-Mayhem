@@ -13,18 +13,11 @@ Este arquivo registra decisões que alteram escopo, arquitetura, prazo ou aprese
 
 ## Decisões
 
-### 2026-09-18 — Sprint de 7 dias
-
-- **Decisão:** produzir uma primeira versão publicável em 7 dias.
-- **Motivo:** novo prazo do projeto.
-- **Impacto:** priorizar um único loop completo, congelar funcionalidades no Dia 4 e reservar os últimos dias para estabilidade e publicação.
-- **Revisitar:** somente se o prazo externo mudar.
-
 ### 2026-09-18 — Godot portable
 
 - **Decisão:** iniciar com Godot 4.7 stable portable para Linux x86-64.
 - **Motivo:** binário já disponível e validado no Dell.
-- **Impacto:** a versão da engine deve permanecer fixa durante a sprint, salvo bloqueio crítico.
+- **Impacto:** a versão da engine fica fixa, salvo bloqueio crítico.
 - **Revisitar:** apenas diante de incompatibilidade impeditiva.
 
 ### 2026-09-18 — Base de resolução mobile
@@ -38,13 +31,13 @@ Este arquivo registra decisões que alteram escopo, arquitetura, prazo ou aprese
 
 - **Decisão:** distribuir builds de teste como APK por uma página itch.io não listada ou restrita; manter o código em repositório GitHub privado.
 - **Motivo:** permitir instalação rápida por testadores sem assumir agora o processo e as exigências da Play Store.
-- **Impacto:** a sprint precisa de build Android de depuração, roteiro de instalação e teste físico; publicação em loja permanece fora do escopo.
+- **Impacto:** o projeto precisa de build Android de depuração, roteiro de instalação e teste físico; publicação em loja permanece fora do escopo.
 - **Revisitar:** depois que a versão estiver estável e houver decisão sobre lançamento público.
 
 ### 2026-09-18 — Revisão antes de avanço
 
 - **Decisão:** executar, observar e revisar cada marco antes de iniciar o seguinte.
-- **Motivo:** evitar que erros técnicos ou visuais se acumulem durante a sprint curta.
+- **Motivo:** evitar que erros técnicos ou visuais se acumulem ao longo do desenvolvimento.
 - **Impacto:** compilação isolada não encerra uma tarefa; mudanças visuais exigem inspeção e builds Android exigem teste físico antes de distribuição.
 - **Revisitar:** não.
 

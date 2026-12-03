@@ -12,7 +12,7 @@
 ![Plataformas](https://img.shields.io/badge/Windows%20·%20Linux%20·%20macOS%20·%20Android-grey)
 [![itch.io](https://img.shields.io/badge/itch.io-jogar-fa5c5c?logo=itchdotio&logoColor=white)](https://igonoz.itch.io/bathroom-mayhem-full-pressure)
 
-<img src="docs/itch/imagens/banner_960x300.png" alt="Banner: o emblema e o título sobre a praia ao entardecer" width="100%">
+<img src="docs/itch/imagens/paisagem_corrida.png" alt="Luana corre pela praia ao entardecer, entre palmeiras, postes acesos e o varal de lâmpadas" width="100%">
 
 ### [⬇️ Baixar para Windows](https://github.com/igonozoid/Bathroom-Mayhem/releases/latest) · [Linux](https://github.com/igonozoid/Bathroom-Mayhem/releases/latest) · [macOS](https://github.com/igonozoid/Bathroom-Mayhem/releases/latest) · [Android](https://github.com/igonozoid/Bathroom-Mayhem/releases/latest)
 
@@ -30,6 +30,19 @@ rasante e um quiosque vendendo café. A cada segundo a **pressão** sobe, Luana 
 o rosto dela entrega tudo: primeiro aflição, depois pânico, depois **CODE BROWN**.
 
 Chegar ao trono é vitória. Tropeçar é um espetáculo para a praia inteira.
+
+| Na areia | O que é | O que fazer |
+|---|---|---|
+| 🏰 **Castelo de areia** | obra-prima de alguma criança, com bandeirinha | pular |
+| 🐕 **Cachorro caramelo** | abanando o rabo bem no caminho | pular |
+| 🏖️ **Banhista deitado** | dormindo na toalha, alheio a tudo | pular |
+| 🐦 **Gaivota** | em voo rasante, na altura da cabeça | deslizar (ou um pulo bem alto) |
+| 🧻 **Papel higiênico** | o bem mais precioso da praia | pegar: −4 de pressão |
+| 🥥 **Água de coco** | gelada, direto do quiosque | pegar: −12 de pressão |
+| ☕ **Café** | a pior ideia possível | desviar: +14 de pressão |
+| 🚻 **O banheiro** | cabine verde-água, porta aberta, luz acesa | chegar: vitória |
+
+<img src="docs/itch/imagens/paisagem_banheiro.png" alt="O banheiro verde-água ao fim da praia, com Luana chegando" width="100%">
 
 ## 🖼️ Telas
 
