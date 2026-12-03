@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://djvhehig4q332"]
+
+[ext_resource type="Script" uid="uid://dw4tancwjh5w0" path="res://luana.gd" id="1_54ifk"]
+[ext_resource type="Script" uid="uid://bgfbagwvyr7yl" path="res://gerenciador_praia.gd" id="2_r1e28"]
+[ext_resource type="Script" path="res://fundo_praia.gd" id="3_fundo"]
+[ext_resource type="Script" path="res://manchas.gd" id="4_manch"]
+[ext_resource type="Script" path="res://gfx/pos_processo.gd" id="5_pospr"]
+[ext_resource type="Script" path="res://placar.gd" id="6_placar"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2mi3n"]
+size = Vector2(100000, 150)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2mi3n"]
+radius = 18.0
+height = 105.0
+
+[node name="FasePraia" type="Node2D" unique_id=528251803]
+
+[node name="Anoitecer" type="CanvasModulate" parent="."]
+color = Color(0.68, 0.62, 0.7, 1)
+
+[node name="Fundo" type="Node2D" parent="."]
+z_index = -10
+script = ExtResource("3_fundo")
+
+[node name="Manchas" type="Node2D" parent="."]
+script = ExtResource("4_manch")
+
+[node name="ChaoAreia" type="StaticBody2D" parent="." unique_id=72989337]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ChaoAreia" unique_id=1641945761]
+position = Vector2(270, 880)
+shape = SubResource("RectangleShape2D_2mi3n")
+
+[node name="Luana" type="CharacterBody2D" parent="." unique_id=1998821106]
+z_index = 10
+position = Vector2(150, 750)
+script = ExtResource("1_54ifk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Luana" unique_id=1099680834]
+position = Vector2(0, 750)
+shape = SubResource("CapsuleShape2D_2mi3n")
+
+[node name="Camera2D" type="Camera2D" parent="Luana" unique_id=753713930]
+offset = Vector2(158, -200)
+zoom = Vector2(0.6666667, 0.6666667)
+
+[node name="GerenciadorPraia" type="Node2D" parent="." unique_id=1650790125]
+script = ExtResource("2_r1e28")
+
+[node name="PosProcesso" type="CanvasLayer" parent="."]
+layer = 8
+script = ExtResource("5_pospr")
+
+[node name="Placar" type="CanvasLayer" parent="."]
+layer = 9
+script = ExtResource("6_placar")
