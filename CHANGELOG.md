@@ -2,6 +2,17 @@
 
 Mudanças relevantes no projeto e em sua documentação.
 
+## 2026-12-03
+
+### Adicionado
+
+- Som todo gerado por código (`audio/som.gd`): trilha praiana em loop que fica abafada no menu, acelera com a pressão e freia como fita na queda; ondas do mar; efeitos de pulo, deslize, itens, gaivota, ronco, coração, alívio, queda, vitória e descarga; botão de som no menu.
+- Destaque dos perigos à frente: anel vermelho pulsando no chão e placa de "!"; halo vermelho no café.
+
+### Mudado
+
+- A gaivota entra alta, contra o céu, e mergulha em curva até a altura da cabeça, com sombra no chão e contorno escuro.
+
 ## 2026-12-02
 
 ### Mudado

@@ -13,6 +13,9 @@ const META_X := 150.0 + 17000.0
 const CHAO := 805.0
 ## Altura da gaivota: só passa deslizando ou num pulo alto.
 const VOO := 688.0
+## A gaivota começa alta, contra o céu, e mergulha quando Luana se aproxima.
+const ALTO := 420.0
+const VERMELHO := Color("ff4a3a")
 const Luz := preload("res://gfx/luz.gd")
 
 signal evento(texto: String, cor: Color)
@@ -52,7 +55,7 @@ func _spawn_beach_elements(x_pos: float) -> void:
 		var tipo: String = ["paper", "water", "paper", "water", "coffee"][randi() % 5]
 		itens.append({"pos": Vector2(x_pos, 695.0), "type": tipo})
 	elif randf() < 0.3:
-		seagulls.append({"pos": Vector2(x_pos + 90.0, VOO), "wing_phase": randf() * 6.0, "panicked": false})
+		seagulls.append({"pos": Vector2(x_pos + 90.0, ALTO), "wing_phase": randf() * 6.0, "panicked": false, "grasnou": false})
 	else:
 		obstacles.append({"pos": Vector2(x_pos, CHAO), "type": ["castle", "dog", "tourist"][randi() % 3],
 			"cor": Color.from_hsv(randf(), 0.6, 0.8)})
@@ -104,13 +107,16 @@ func _update_itens() -> void:
 		itens.remove_at(i)
 		match it["type"]:
 			"paper":
+				Som.tocar("papel")
 				luana.paper += 1
 				luana.pressure = maxf(0.0, luana.pressure - 4.0)
 				evento.emit("PAPEL +1", Color("fff4a3"))
 			"water":
+				Som.tocar("agua")
 				luana.pressure = maxf(0.0, luana.pressure - 12.0)
 				evento.emit("ÁGUA DE COCO  -12", Color("a5f5ff"))
 			"coffee":
+				Som.tocar("cafe")
 				luana.pressure = minf(100.0, luana.pressure + 14.0)
 				evento.emit("CAFÉ! PÉSSIMA IDEIA", Color("ffb871"))
 
@@ -121,6 +127,12 @@ func _update_seagulls(delta: float) -> void:
 			g["pos"] += Vector2(180.0, -260.0) * delta
 		else:
 			g["pos"].x -= 40.0 * delta
+			# Desce em curva conforme Luana chega; nivela na altura da cabeça.
+			var dx: float = g["pos"].x - luana.global_position.x
+			g["pos"].y = lerpf(ALTO, VOO, smoothstep(380.0, 170.0, dx))
+			if not g["grasnou"] and dx < 400.0 and luana.current_state == luana.State.RUNNING:
+				g["grasnou"] = true
+				Som.tocar("gaivota", -4.0)
 
 ## O alívio espanta quem está perto: cada um conta como caos.
 func _on_luana_relieved(origem: Vector2) -> void:
@@ -178,8 +190,12 @@ func _draw() -> void:
 	var cam_x = luana.global_position.x + 158.0 if luana else 0.0
 	if absf(META_X - cam_x) < 600.0:
 		_draw_banheiro(Vector2(META_X + 60, CHAO))
+	var lx: float = luana.global_position.x if luana else 0.0
+	var ativo: bool = luana != null and luana.current_state == luana.State.RUNNING
 	for obs in obstacles:
 		if absf(obs["pos"].x - cam_x) < 420.0:
+			if ativo:
+				_perigo(obs["pos"], obs["pos"].y - (74.0 if obs["type"] == "castle" else 58.0), obs["pos"].x - lx, 46.0)
 			match obs["type"]:
 				"castle": _draw_castle(obs["pos"])
 				"dog": _draw_dog(obs["pos"])
@@ -189,10 +205,43 @@ func _draw() -> void:
 			_draw_npc(npc)
 	for g in seagulls:
 		if absf(g["pos"].x - cam_x) < 420.0:
+			if not g["panicked"]:
+				_sombra_gaivota(g)
+				if ativo:
+					_perigo(Vector2(g["pos"].x, CHAO), g["pos"].y - 44.0, g["pos"].x - lx, 40.0)
 			_draw_gull(g)
 	for it in itens:
 		if absf(it["pos"].x - cam_x) < 420.0:
+			if ativo and it["type"] == "coffee":
+				_perigo(Vector2(it["pos"].x, it["pos"].y + 28.0), it["pos"].y - 44.0, it["pos"].x - lx, 0.0)
 			_draw_item(it)
+
+
+## Destaque dos perigos à frente: anel vermelho pulsando no chão e uma placa
+## de "!" que balança. Some depois que Luana passa.
+func _perigo(chao: Vector2, topo: float, dx: float, largura: float) -> void:
+	if dx < -30.0 or dx > 560.0:
+		return
+	var t := Time.get_ticks_msec() * 0.001
+	var pulso := 0.5 + 0.5 * sin(t * 9.0)
+	if largura > 0.0:
+		draw_set_transform(chao + Vector2(0, 2), 0.0, Vector2(1.0, 0.22))
+		draw_arc(Vector2.ZERO, largura + pulso * 6.0, 0.0, TAU, 32, Color(VERMELHO, 0.35 + 0.4 * pulso), 5.0)
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+	var c := Vector2(chao.x, topo - 14.0 + sin(t * 6.0) * 3.0)
+	var tri := PackedVector2Array([c + Vector2(0, -13), c + Vector2(12, 8), c + Vector2(-12, 8)])
+	draw_colored_polygon(PackedVector2Array([c + Vector2(0, -17), c + Vector2(16, 11), c + Vector2(-16, 11)]), Color("2a0a10"))
+	draw_colored_polygon(tri, VERMELHO.lerp(Color("ffb02a"), pulso * 0.5))
+	draw_rect(Rect2(c.x - 1.5, c.y - 7, 3, 9), Color.WHITE)
+	draw_rect(Rect2(c.x - 1.5, c.y + 4, 3, 3), Color.WHITE)
+
+
+## Sombra no chão: mostra onde a gaivota vai passar, mesmo quando ela está alta.
+func _sombra_gaivota(g: Dictionary) -> void:
+	var k := clampf((g["pos"].y - ALTO) / (VOO - ALTO), 0.0, 1.0)
+	draw_set_transform(Vector2(g["pos"].x, CHAO + 4.0), 0.0, Vector2(1.0, 0.2))
+	draw_circle(Vector2.ZERO, 18.0 + 14.0 * k, Color(0.08, 0.02, 0.1, 0.25 + 0.3 * k))
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 func _draw_castle(p: Vector2) -> void:
 	var areia = Color("d9a56c")
@@ -246,8 +295,9 @@ func _draw_tourist(p: Vector2, cor: Color) -> void:
 
 func _draw_item(it: Dictionary) -> void:
 	var p: Vector2 = it["pos"] + Vector2(0, sin(Time.get_ticks_msec() * 0.005 + it["pos"].x) * 5.0)
+	var halo := Color(1.0, 0.25, 0.2, 0.16) if it["type"] == "coffee" else Color(1.0, 0.9, 0.6, 0.1)
 	for i in 3:
-		draw_circle(p, 30.0 - i * 7.0, Color(1.0, 0.9, 0.6, 0.1))
+		draw_circle(p, 30.0 - i * 7.0, halo)
 	match it["type"]:
 		"paper":
 			draw_rect(Rect2(p.x - 14, p.y - 13, 28, 26), Color("fff8ea"))
@@ -285,10 +335,18 @@ func _draw_banheiro(p: Vector2) -> void:
 	draw_string(ThemeDB.fallback_font, p + Vector2(-24, -192), "WC", HORIZONTAL_ALIGNMENT_LEFT, -1, 28, Color("1d4a58"))
 
 func _draw_gull(g: Dictionary) -> void:
-	draw_set_transform(g["pos"], 0.0, Vector2(1.7, 1.7))
+	draw_set_transform(g["pos"], 0.0, Vector2(1.9, 1.9))
 	var p = Vector2.ZERO
 	var flap = sin(g["wing_phase"]) * 11.0
 	var dir = 1.0 if g["panicked"] else -1.0
+	# Contorno escuro: separa a gaivota do céu claro e das luzes.
+	var tinta := Color("1a0d1e")
+	draw_colored_polygon(PackedVector2Array([p + Vector2(-16 * dir, 0), p + Vector2(-2, -8), p + Vector2(14 * dir, -6), p + Vector2(12 * dir, 7), p + Vector2(-3, 8)]), tinta)
+	draw_circle(p + Vector2(12 * dir, -3), 6.0, tinta)
+	for s in [-1.0, 1.0]:
+		var q0 = p + Vector2(s * 4.0 - 3.0 * dir, -4)
+		draw_line(q0, q0 + Vector2(s * 12, -flap * 0.8), tinta, 8.0)
+		draw_line(q0 + Vector2(s * 12, -flap * 0.8), q0 + Vector2(s * 25, -flap * 0.2), tinta, 6.0)
 	draw_colored_polygon(PackedVector2Array([p + Vector2(-13 * dir, 0), p + Vector2(-2, -5), p + Vector2(11 * dir, -3), p + Vector2(9 * dir, 4), p + Vector2(-3, 5)]), Color("f6e6dc"))
 	draw_circle(p + Vector2(12 * dir, -3), 4.0, Color("fff3e8"))
 	draw_line(p + Vector2(15 * dir, -2), p + Vector2(20 * dir, 0), Color("f0a030"), 2.5)

@@ -42,6 +42,8 @@ var touch_id: int = -1
 var touch_from: Vector2 = Vector2.ZERO
 var last_tap: float = -10.0
 var fail_reason: String = ""
+var ronco_t: float = 2.0
+var coracao_t: float = 0.0
 var walk_cycle: float = 0.0
 var bob_offset: float = 0.0
 var lean_angle: float = 0.0
@@ -112,6 +114,7 @@ func jump() -> void:
 		slide_time = 0.0
 		velocity.y = JUMP_VELOCITY
 		grounded = false
+		Som.tocar("pulo", -3.0)
 
 ## Soltar cedo corta a subida: toque curto, pulo baixo.
 func release_jump() -> void:
@@ -122,6 +125,7 @@ func release_jump() -> void:
 func slide() -> void:
 	if grounded:
 		slide_time = SLIDE_TIME
+		Som.tocar("deslize", -2.0)
 		_puff(Vector2(global_position.x, FLOOR_Y), Color(0.9, 0.7, 0.5, 0.6), 8, 70.0, 3.0)
 	else:
 		slide_queued = true
@@ -134,6 +138,7 @@ func relief() -> void:
 	if relief_cooldown > 0.0:
 		return
 	relief_cooldown = RELIEF_COOLDOWN
+	Som.tocar("alivio", 0.0, randf_range(0.9, 1.1))
 	pressure = maxf(0.0, pressure - 24.0)
 	dignity = maxi(0, dignity - 9)
 	_puff(to_global(_get_hip_pos() + Vector2(-12, -2)), Color(0.55, 0.62, 0.2, 0.6), 22, 130.0, 7.0)
@@ -172,6 +177,9 @@ func win() -> void:
 	if current_state != State.RUNNING:
 		return
 	current_state = State.WON
+	Som.para()
+	Som.tocar("vitoria")
+	get_tree().create_timer(0.9).timeout.connect(Som.tocar.bind("descarga"))
 	won.emit()
 
 func _process_won(delta: float) -> void:
@@ -217,6 +225,16 @@ func _process_running(delta: float) -> void:
 	relief_cooldown = maxf(0.0, relief_cooldown - delta)
 	slide_time = maxf(0.0, slide_time - delta)
 	panic_level = lerp(0.2, 1.0, pressure / 100.0)
+	Som.ritmo((pressure - 30.0) / 70.0)
+	# Barriga ronca quando aperta; o coração dispara perto do limite.
+	ronco_t -= delta
+	if pressure > 55.0 and ronco_t <= 0.0:
+		ronco_t = randf_range(3.0, 6.0) * (1.4 - pressure / 100.0)
+		Som.tocar("ronco", -2.0, randf_range(0.85, 1.1))
+	coracao_t -= delta
+	if pressure > 82.0 and coracao_t <= 0.0:
+		coracao_t = lerpf(0.85, 0.45, (pressure - 82.0) / 18.0)
+		Som.tocar("coracao", -4.0)
 	if pressure >= 100.0:
 		trigger_fail("CODE BROWN!")
 		return
@@ -234,6 +252,8 @@ func trigger_fail(reason: String = "TROMBOU!") -> void:
 		return
 	current_state = State.TRIPPING_FAIL
 	fail_reason = reason
+	Som.tocar("queda")
+	Som.freia()
 	slide_time = 0.0
 	slide_queued = false
 	fail_timer = 0.0

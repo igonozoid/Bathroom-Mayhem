@@ -63,7 +63,9 @@ Começa em 16 e sobe 5,9 por segundo. Em 100, Luana cai (derrota "CODE BROWN!").
 ### Obstáculos
 
 - castelo de areia, cachorro e banhista deitado: pular;
-- gaivota em voo baixo: deslizar ou pulo alto.
+- gaivota: entra alta e mergulha até a altura da cabeça quando Luana se aproxima; deslizar ou pulo alto.
+
+Perigos à frente ganham anel vermelho pulsando no chão e placa de "!"; o café ganha halo vermelho.
 
 ### Controlled Relief
 
@@ -94,4 +96,6 @@ Feito: auto-run, pulo variável, deslize, Pressure, alívio, papel, água e caf�
 
 Também feito: abertura com emblema e logo, menu e tutorial (mostrado na primeira partida); depois da primeira partida, o reinício vai direto para a corrida.
 
-Falta: áudio, pausa, teste em celular, exportação e publicação.
+Som: trilha procedural que acelera com a pressão, ondas e efeitos para cada ação; liga e desliga no menu.
+
+Falta: pausa, teste em celular, exportação e publicação.

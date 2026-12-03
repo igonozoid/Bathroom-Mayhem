@@ -10,7 +10,6 @@ Prioridades: **P0** bloqueia a publicação; **P1** melhora significativamente a
 - [ ] **P0** Testar HUD em 9:16, 19.5:9 e 20:9.
 - [ ] **P0** Testar os builds de Windows, macOS e Android fora do editor (Linux já testado).
 - [ ] **P0** Montar a página no itch.io com `docs/itch/PAGINA.md` (o rascunho já existe).
-- [ ] **P1** Áudio: corrida, pulo, coleta, alívio, queda e vitória.
 - [ ] **P1** Pausa.
 - [ ] **P1** Playtest externo e ajuste de ritmo (pressão, espaçamento, itens).
 - [ ] **P2** Trechos visuais distintos ao longo dos 340 m.
@@ -26,6 +25,8 @@ Prioridades: **P0** bloqueia a publicação; **P1** melhora significativamente a
 - [x] Repositório privado; trabalho no branch `visual-codigo`.
 - [x] Abertura com emblema e logo, menu e tutorial.
 - [x] Builds de Windows, macOS, Linux e Android pelo GitHub Actions, com envio ao itch.io por tag.
+- [x] Som e trilha gerados por código, com botão de som no menu.
+- [x] Gaivota que mergulha, com sombra e contorno; destaque dos perigos à frente.
 - [x] Ícone novo e arte da página do itch.io (capa, banner, fundo, telas, GIFs e textos).
 
 ## Concluídas antes (protótipo em sprites, branch `main`)

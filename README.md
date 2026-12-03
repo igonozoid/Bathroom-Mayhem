@@ -94,8 +94,21 @@ reflexo do sol, areia, capim em primeiro plano), com **luz 2D dinâmica** nos po
 pós-processamento de brilho, gradação de cor, vinheta e grão. O jogo roda em 360×640, ampliado com
 pixel visível.
 
+Os perigos à frente se destacam com um anel vermelho pulsando no chão e uma placa de **!**. A
+gaivota entra alta, contra o céu, e mergulha em curva até a altura da cabeça, com a sombra
+marcando no chão por onde vai passar.
+
 Quando Luana cai, as gotas voam, mancham a areia e respingam nos banhistas — que correm, vomitam ou
 choram.
+
+### Som
+
+Também todo gerado por código, sem nenhum arquivo de áudio: uma trilha praiana em loop
+(ukulele, baixo, steel drum e percussão) que fica abafada no menu, **acelera com a pressão** e
+freia como uma fita quando Luana cai; ondas do mar ao fundo; e efeitos para cada coisa — pulo,
+deslize, papel, água de coco, café, a gaivota grasnando, a barriga roncando, o coração disparando
+perto do limite, o alívio controlado (sim, aquele som), a queda, a fanfarra e a descarga da vitória.
+O som liga e desliga no menu.
 
 ## ⬇️ Instalar
 
@@ -136,6 +149,7 @@ Ou abra o Godot, clique em **Importar** e escolha `project.godot`.
 | `manchas.gd` | gotas e manchas que ficam na areia |
 | `placar.gd` | HUD, recorde e tela de fim |
 | `menu.gd` | abertura, menu e tutorial |
+| `audio/som.gd` | trilha, ondas e efeitos sonoros, todos sintetizados por código |
 | `gfx/` | luz 2D, pós-processamento (shader do HollowVeil), emblema e logo |
 | `fontes/` | Noto Serif Display Black, do logo (SIL OFL 1.1) |
 | `icones/` | ícone do jogo, gerado a partir do emblema |
@@ -186,7 +200,7 @@ python3 docs/itch/make_itch_art.py
 
 ## 🗺️ Próximos passos
 
-Áudio, pausa, teste em celulares reais e trechos visuais diferentes ao longo dos 340 metros estão em
+Pausa, teste em celulares reais e trechos visuais diferentes ao longo dos 340 metros estão em
 [TASKS.md](TASKS.md).
 
 ## 📚 Documentação

@@ -28,6 +28,7 @@ func _ready() -> void:
 	if pular:
 		_comecar.call_deferred()
 		return
+	Som.musica_menu()
 	var cfg := ConfigFile.new()
 	var recorde := 0
 	if cfg.load(ARQUIVO) == OK:
@@ -53,8 +54,15 @@ func _ready() -> void:
 	jogar.pressed.connect(_jogar)
 	var como := _botao(tela_menu, "COMO JOGAR", Rect2(156, 482, 160, 40), 16)
 	como.pressed.connect(_mostra_tutorial.bind(false))
+	var som := _botao(tela_menu, _texto_som(), Rect2(176, 562, 120, 30), 13)
+	som.pressed.connect(func():
+		Som.alterna()
+		som.text = _texto_som()
+		Som.tocar("clique"))
+	for b in [jogar, como]:
+		b.pressed.connect(Som.tocar.bind("clique"))
 	if recorde > 0:
-		_texto(tela_menu, "RECORDE %d m" % recorde, Rect2(146, 532, 180, 24), 14, Color("e0b07a"))
+		_texto(tela_menu, "RECORDE %d m" % recorde, Rect2(146, 528, 180, 24), 14, Color("e0b07a"))
 	_texto(tela_menu, "Um jogo IGNF Lab · feito em Godot", Rect2(0, 600, 360, 20), 11, Color(1, 0.9, 0.8, 0.55))
 	tela_tutorial = _monta_tutorial()
 	tela_tutorial.visible = false
@@ -69,6 +77,10 @@ func _process(delta: float) -> void:
 		raiz.modulate.a = minf(1.0, t * 1.4)
 		if jogar:
 			jogar.scale = Vector2.ONE * (1.0 + 0.03 * sin(t * 4.0))
+
+
+func _texto_som() -> String:
+	return "SOM: LIGADO" if Som.ligado else "SOM: DESLIGADO"
 
 
 func _jogar() -> void:
@@ -107,6 +119,7 @@ func _comecar() -> void:
 	if placar:
 		placar.visible = true
 		placar.comecou()
+	Som.musica_corrida()
 	if luana:
 		luana.start()
 
@@ -183,6 +196,7 @@ func _monta_tutorial() -> Control:
 	var ok := _botao(c, "ENTENDI", Rect2(110, 556, 140, 44), 18)
 	ok.name = "Entendi"
 	ok.pressed.connect(_fecha_tutorial)
+	ok.pressed.connect(Som.tocar.bind("clique"))
 	return c
 
 
