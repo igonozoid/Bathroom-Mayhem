@@ -13,6 +13,7 @@ Mudanças relevantes no projeto e em sua documentação.
 - Menu com configurações e sair; pausa (botão, Esc, P, "voltar" do Android, app em segundo plano).
 - Busto com balanço.
 - Versão 0.3.0 no GitHub e no itch.io.
+- 0.3.1: o APK pede a permissão de vibrar; sem ela o Android fechava o jogo na primeira queda.
 
 - Som todo gerado por código (`audio/som.gd`): trilha praiana em loop que fica abafada no menu, acelera com a pressão e freia como fita na queda; ondas do mar; efeitos de pulo, deslize, itens, gaivota, ronco, coração, alívio, queda, vitória e descarga; botão de som no menu.
 - Destaque dos perigos à frente: anel vermelho pulsando no chão e placa de "!"; halo vermelho no café.
