@@ -7,7 +7,7 @@ Auto-runner 2D lateral para celular, em retrato: Luana precisa atravessar a prai
 - Engine: Godot 4.7 stable, renderizador Compatibility
 - Resolução interna 360 × 640 (pixel visível), janela de 540 × 960 no desktop
 - Visual: 100% desenhado por código, no estilo de IronVeil e HollowVeil
-- Jogável do começo ao fim: corrida de 340 m, vitória no banheiro, derrota por obstáculo ou pressão, reinício por toque
+- Jogável do começo ao fim: abertura com menu e tutorial, corrida de 340 m, vitória no banheiro, derrota por obstáculo ou pressão, reinício por toque
 - Testado no Linux; celular e navegador ainda não testados
 - Branch de trabalho: `visual-codigo` (o `main` guarda o protótipo anterior em sprites)
 
@@ -29,7 +29,12 @@ Toque/clique ou espaço: pular (segurar = mais alto) · arrastar para baixo ou s
 | `fundo_praia.gd` | praia ao entardecer em camadas, com luzes |
 | `manchas.gd` | gotas e manchas que ficam na areia |
 | `placar.gd` | HUD, recorde e tela de fim |
-| `gfx/` | luz 2D e pós-processamento (shader do HollowVeil) |
+| `menu.gd` | abertura, menu e tutorial |
+| `gfx/` | luz 2D, pós-processamento (shader do HollowVeil), emblema e logo |
+| `fontes/` | Noto Serif Display Black, do logo (SIL OFL 1.1) |
+| `icones/` | ícone do jogo, gerado a partir do emblema |
+| `docs/itch/` | página do itch.io: textos, imagens e scripts que as geram |
+| `tools/itch/` | captura das imagens da página pelo próprio jogo |
 | `assets/` | sprites do protótipo anterior; não são usados pelo jogo |
 
 ## Documentação
@@ -43,7 +48,7 @@ Toque/clique ou espaço: pular (segurar = mais alto) · arrastar para baixo ou s
 - [Portões de qualidade](QUALITY_GATES.md)
 - [Distribuição de testes](DISTRIBUTION.md)
 - [Configuração do GitHub e itch.io](GIT_AND_ITCH_SETUP.md)
-- [Rascunho da página do itch.io](ITCH_PAGE.md)
+- [Página do itch.io](docs/itch/PAGINA.md)
 - [Créditos e componentes de terceiros](THIRD_PARTY_NOTICES.md)
 - [Manifesto de assets (arquivo)](ASSET_MANIFEST.md)
 - [Entrada de referências do chat 00](references/from_chat_00/README.md)

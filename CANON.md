@@ -92,4 +92,6 @@ Pontuação humorística, mostrada no fim. Não funcionam como vida.
 
 Feito: auto-run, pulo variável, deslize, Pressure, alívio, papel, água e café, quatro obstáculos, banhistas que reagem, banheiro com vitória, derrota, recorde e reinício por toque.
 
-Falta: abertura, menu e tutorial; áudio; teste em celular; exportação e publicação.
+Também feito: abertura com emblema e logo, menu e tutorial (mostrado na primeira partida); depois da primeira partida, o reinício vai direto para a corrida.
+
+Falta: áudio, pausa, teste em celular, exportação e publicação.

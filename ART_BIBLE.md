@@ -18,6 +18,12 @@ O humor vem da situação e das reações, nunca do corpo dos personagens.
 - pós-processamento (`gfx/post.gdshader`, do HollowVeil): brilho, gradação de cor, vinheta e grão; o pânico fecha e avermelha as bordas;
 - o que não muda é desenhado uma vez só; só redesenha o que se mexe.
 
+## Marca
+
+- **Emblema** (`gfx/emblema.gd`): medalhão com moldura de azulejo verde-água e rebites de latão; dentro, a praia ao entardecer e Luana em silhueta correndo para o WC. É desenhado por código e vira o ícone do jogo.
+- **Logo** (`gfx/logo.gd`): BATHROOM / MAYHEM em Noto Serif Display Black, com gradiente de pôr do sol (creme, laranja, coral) e contorno escuro; FULL PRESSURE em verde-água espaçado.
+- **Página do itch.io**: mesma estrutura de IronVeil e HollowVeil (emblema no alto, título com gradiente, subtítulo, linha e trechos separados por ponto). Ver `docs/itch/PAGINA.md`.
+
 ## Paleta da praia
 
 - céu: índigo no alto, magenta, laranja e dourado no horizonte;

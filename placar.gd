@@ -61,8 +61,12 @@ func _ready() -> void:
 	estagio = _rotulo(self, Rect2(18, 76, 150, 20), 13, CREME, HORIZONTAL_ALIGNMENT_LEFT)
 	alivio = _rotulo(self, Rect2(150, 76, 192, 20), 13, CREME, HORIZONTAL_ALIGNMENT_RIGHT)
 	aviso = _rotulo(self, Rect2(0, 108, 360, 48), 17, CREME, HORIZONTAL_ALIGNMENT_CENTER)
-	_avisa("Toque: pular\nArraste para baixo: deslizar", CREME, 4.0)
 	_monta_cartao()
+
+
+## Chamado pelo menu quando a corrida começa.
+func comecou() -> void:
+	_avisa("Toque: pular · Toque duplo: alívio\nArraste para baixo: deslizar", CREME, 3.5)
 
 
 func _avisa(texto: String, cor: Color, tempo: float = 1.3) -> void:

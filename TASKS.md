@@ -6,12 +6,11 @@ Prioridades: **P0** bloqueia a publicação; **P1** melhora significativamente a
 
 ## Próximas
 
-- [ ] **P0** Abertura, menu e tutorial no visual novo.
 - [ ] **P0** Testar em celular Android: toque, deslize, toque duplo e desempenho.
 - [ ] **P0** Testar HUD em 9:16, 19.5:9 e 20:9.
 - [ ] **P0** Exportar Linux e Android a partir do branch `visual-codigo` e testar fora do editor.
 - [ ] **P0** Atualizar `tools/publish_itch.sh` para as builds novas.
-- [ ] **P0** Capturas e capa no visual novo para a página do itch.io.
+- [ ] **P0** Montar a página no itch.io com `docs/itch/PAGINA.md` (o rascunho já existe).
 - [ ] **P1** Áudio: corrida, pulo, coleta, alívio, queda e vitória.
 - [ ] **P1** Pausa.
 - [ ] **P1** Playtest externo e ajuste de ritmo (pressão, espaçamento, itens).
@@ -26,6 +25,8 @@ Prioridades: **P0** bloqueia a publicação; **P1** melhora significativamente a
 - [x] Banheiro com vitória, derrota com reação da praia, recorde e reinício por toque.
 - [x] Elementos que ficam para trás são descartados.
 - [x] Repositório privado; trabalho no branch `visual-codigo`.
+- [x] Abertura com emblema e logo, menu e tutorial.
+- [x] Ícone novo e arte da página do itch.io (capa, banner, fundo, telas, GIFs e textos).
 
 ## Concluídas antes (protótipo em sprites, branch `main`)
 

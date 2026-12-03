@@ -27,8 +27,8 @@ const HEAD_RADIUS = 10.5
 @export var shorts_color: Color = Color(0.12, 0.66, 0.66)
 @export var shoe_color: Color = Color(0.96, 0.96, 0.98)
 
-enum State { RUNNING, TRIPPING_FAIL, WON }
-var current_state: State = State.RUNNING
+enum State { RUNNING, TRIPPING_FAIL, WON, READY }
+var current_state: State = State.READY
 var panic_level: float = 0.2
 var pressure: float = 16.0
 var dignity: int = 100
@@ -162,6 +162,11 @@ func _puff(pos: Vector2, col: Color, amount: int, speed: float, size: float) -> 
 	p.emitting = true
 	p.finished.connect(p.queue_free)
 
+## O menu libera a corrida.
+func start() -> void:
+	if current_state == State.READY:
+		current_state = State.RUNNING
+
 ## Chegou ao banheiro.
 func win() -> void:
 	if current_state != State.RUNNING:
@@ -182,8 +187,12 @@ func _physics_process(delta: float) -> void:
 		_process_running(delta)
 	elif current_state == State.TRIPPING_FAIL:
 		_process_fail(delta)
-	else:
+	elif current_state == State.WON:
 		_process_won(delta)
+	else:
+		_apply_virtual_floor(delta)
+		lean_angle = lerp(lean_angle, 0.06, delta * 6.0)
+		bob_offset = 1.0 + sin(anim_t * 2.4) * 1.0
 	slide_k = move_toward(slide_k, 1.0 if sliding() else 0.0, delta * 9.0)
 	anim_t += delta
 	_update_hair_physics(delta)
@@ -317,6 +326,11 @@ func _draw() -> void:
 		ff = hip + Vector2(17, 25)
 		hb = sh + Vector2(21, -9)
 		hf = sh + Vector2(-21, -5)
+	elif current_state == State.READY:
+		fb = Vector2(-7, 50.0)
+		ff = Vector2(6, 50.0)
+		hb = sh + Vector2(1, 21)
+		hf = sh + Vector2(4, 21 + sin(anim_t * 2.4))
 	elif current_state == State.TRIPPING_FAIL:
 		fb = Vector2(-24, 50.0)
 		ff = Vector2(-16, 50.0)

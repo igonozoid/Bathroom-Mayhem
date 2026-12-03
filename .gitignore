@@ -33,3 +33,6 @@ local.properties
 *.log
 .DS_Store
 
+
+# Quadros intermediários da arte do itch.io (gerados por tools/itch/captura.tscn)
+docs/itch/quadros/

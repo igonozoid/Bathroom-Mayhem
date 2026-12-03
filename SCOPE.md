@@ -18,7 +18,7 @@ Uma versão curta e publicável de Bathroom Mayhem: o jogo inicia, comunica a pr
 ## Critérios mínimos de publicação
 
 - [ ] Executa na plataforma-alvo sem depender do editor.
-- [ ] Fluxo completo com abertura: início, gameplay, fim e reinício.
+- [x] Fluxo completo com abertura: início, gameplay, fim e reinício.
 - [x] Fluxo de partida: gameplay, vitória ou derrota e reinício.
 - [x] Controles apresentados ao jogador (aviso no começo da corrida).
 - [x] Não há bloqueios conhecidos no caminho principal.
@@ -30,7 +30,7 @@ Uma versão curta e publicável de Bathroom Mayhem: o jogo inicia, comunica a pr
 - [ ] Áudio com controle de volume, se incluído.
 - [ ] Créditos e licenças registrados para a build final.
 - [ ] Build final testada fora da pasta do projeto.
-- [ ] Página de publicação com descrição, imagens e instruções.
+- [x] Página de publicação com descrição, imagens e instruções (falta montar no itch.io).
 
 ## Fora do escopo por padrão
 

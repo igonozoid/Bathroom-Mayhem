@@ -6,6 +6,7 @@
 [ext_resource type="Script" path="res://manchas.gd" id="4_manch"]
 [ext_resource type="Script" path="res://gfx/pos_processo.gd" id="5_pospr"]
 [ext_resource type="Script" path="res://placar.gd" id="6_placar"]
+[ext_resource type="Script" path="res://menu.gd" id="7_menu"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2mi3n"]
 size = Vector2(100000, 150)
@@ -55,3 +56,7 @@ script = ExtResource("5_pospr")
 [node name="Placar" type="CanvasLayer" parent="."]
 layer = 9
 script = ExtResource("6_placar")
+
+[node name="Menu" type="CanvasLayer" parent="."]
+layer = 10
+script = ExtResource("7_menu")
