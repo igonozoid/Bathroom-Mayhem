@@ -1,26 +1,125 @@
-# Bathroom Mayhem
+<div align="center">
 
-Auto-runner 2D lateral para celular, em retrato: Luana precisa atravessar a praia e chegar ao banheiro antes que a pressão vença.
+<img src="docs/itch/imagens/emblema_512.png" width="128" alt="Emblema de Bathroom Mayhem: medalhão de azulejo verde-água com a praia ao entardecer e Luana correndo para o WC">
 
-## Estado atual
+# BATHROOM MAYHEM: FULL PRESSURE
 
-- Engine: Godot 4.7 stable, renderizador Compatibility
-- Resolução interna 360 × 640 (pixel visível), janela de 540 × 960 no desktop
-- Visual: 100% desenhado por código, no estilo de IronVeil e HollowVeil
-- Jogável do começo ao fim: abertura com menu e tutorial, corrida de 340 m, vitória no banheiro, derrota por obstáculo ou pressão, reinício por toque
-- Builds de Windows, macOS, Linux e Android pelo GitHub Actions; tag `v*` publica no itch.io
-- Testado no Linux; celular e navegador ainda não testados
-- Branch de trabalho: `visual-codigo` (o `main` guarda o protótipo anterior em sprites)
+**Auto-runner 2D de uma mão — 340 metros de praia, uma emergência intestinal e uma pressão que só sobe.**
 
-## Como rodar
+[![build](https://github.com/igonozoid/Bathroom-Mayhem/actions/workflows/build.yml/badge.svg)](https://github.com/igonozoid/Bathroom-Mayhem/actions/workflows/build.yml)
+[![Release](https://img.shields.io/github/v/release/igonozoid/Bathroom-Mayhem?label=download)](https://github.com/igonozoid/Bathroom-Mayhem/releases/latest)
+![Godot 4.7](https://img.shields.io/badge/Godot-4.7-478cbf?logo=godotengine&logoColor=white)
+![Plataformas](https://img.shields.io/badge/Windows%20·%20Linux%20·%20macOS%20·%20Android-grey)
+[![itch.io](https://img.shields.io/badge/itch.io-jogar-fa5c5c?logo=itchdotio&logoColor=white)](https://igonoz.itch.io/bathroom-mayhem-full-pressure)
+
+<img src="docs/itch/imagens/banner_960x300.png" alt="Banner: o emblema e o título sobre a praia ao entardecer" width="100%">
+
+### [⬇️ Baixar para Windows](https://github.com/igonozoid/Bathroom-Mayhem/releases/latest) · [Linux](https://github.com/igonozoid/Bathroom-Mayhem/releases/latest) · [macOS](https://github.com/igonozoid/Bathroom-Mayhem/releases/latest) · [Android](https://github.com/igonozoid/Bathroom-Mayhem/releases/latest)
+
+</div>
+
+---
+
+## 📖 A história
+
+**Luana** marcou um encontro na praia. O fim de tarde está lindo, o mar está dourado — e o
+intestino dela decidiu que é agora. O banheiro público fica a **340 metros**.
+
+No caminho: castelos de areia, cachorros soltos, banhistas deitados na toalha, gaivotas em voo
+rasante e um quiosque vendendo café. A cada segundo a **pressão** sobe, Luana corre mais rápido e
+o rosto dela entrega tudo: primeiro aflição, depois pânico, depois **CODE BROWN**.
+
+Chegar ao trono é vitória. Tropeçar é um espetáculo para a praia inteira.
+
+## 🖼️ Telas
+
+<table>
+  <tr>
+    <td><img src="docs/itch/imagens/gif_corrida.gif" alt="Luana corre, pula e desliza pela praia"><br><sub>Correr, pular e deslizar com uma mão só</sub></td>
+    <td><img src="docs/itch/imagens/gif_desastre.gif" alt="Luana tropeça e a praia reage"><br><sub>Perder também é espetáculo: a praia inteira reage</sub></td>
+    <td><img src="docs/itch/imagens/tela_1_menu.png" alt="Menu com o emblema e o logo"><br><sub>Abertura com o emblema e o logo, desenhados por código</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/itch/imagens/tela_4_deslize.png" alt="Luana desliza sob a gaivota"><br><sub>Deslizar é o jeito de passar pela gaivota</sub></td>
+    <td><img src="docs/itch/imagens/tela_5_alivio.png" alt="Alívio controlado"><br><sub>O alívio baixa a pressão — e espanta todo mundo</sub></td>
+    <td><img src="docs/itch/imagens/tela_6_banheiro.png" alt="O banheiro na chegada"><br><sub>O WC, iluminado, a poucos metros</sub></td>
+  </tr>
+</table>
+
+## 🎮 Como se joga
+
+Luana corre sozinha para a direita. Você cuida do resto, com uma mão:
+
+- **Pulo** — toque curto para um pulo baixo; segure para ir mais alto.
+- **Deslize** — arraste para baixo para passar sob a gaivota. No ar, o gesto derruba Luana e o
+  deslize começa assim que ela toca o chão.
+- **Alívio controlado** — toque duplo: −24 de pressão, mas custa dignidade e espanta banhistas e
+  gaivotas por perto (cada um conta como caos). Recarrega em 3 segundos.
+- **Pressão** — começa em 16 e sobe sem parar: CALMA → PRESSÃO → URGENTE → PÂNICO → CODE BROWN.
+  Em 100, Luana cai.
+- **Itens** — papel higiênico (−4) e água de coco (−12) ajudam; café (+14) é péssima ideia.
+- **Obstáculos** — castelo de areia, cachorro e banhista deitado pedem pulo; a gaivota pede deslize.
+- **Fim de corrida** — distância, dignidade, papel, caos e recorde. Um toque e você já está correndo de novo.
+
+### Controles
+
+| Ação | Toque (celular) | Teclado |
+|---|---|---|
+| Pular (segure: mais alto) | toque | **Espaço** ou **↑** |
+| Deslizar | arrastar para baixo | **↓** |
+| Alívio controlado | toque duplo | **F** |
+| Tentar de novo | toque na tela de fim | **R** |
+
+O mouse funciona como toque no computador.
+
+### Visual
+
+Tudo é desenhado por código, sem nenhuma imagem pronta — a mesma linguagem visual de
+[IRONVEIL](https://github.com/igonozoid/ironveil) e [HollowVeil](https://github.com/igonozoid/hollowveil).
+A praia ao entardecer é feita de camadas com parallax (céu, nuvens, ilhas e cidade, mar com o
+reflexo do sol, areia, capim em primeiro plano), com **luz 2D dinâmica** nos postes e quiosques e
+pós-processamento de brilho, gradação de cor, vinheta e grão. O jogo roda em 360×640, ampliado com
+pixel visível.
+
+Quando Luana cai, as gotas voam, mancham a areia e respingam nos banhistas — que correm, vomitam ou
+choram.
+
+## ⬇️ Instalar
+
+Baixe na página do jogo no **[itch.io](https://igonoz.itch.io/bathroom-mayhem-full-pressure)** (o
+app do itch atualiza sozinho) ou nos **[Releases](https://github.com/igonozoid/Bathroom-Mayhem/releases/latest)** do GitHub:
+
+| Plataforma | Arquivo | Como abrir |
+|---|---|---|
+| **Windows** (64 bits) | `BathroomMayhem-windows-x86_64.zip` | Extraia e abra `BathroomMayhem.exe`. Se o SmartScreen avisar, clique em **Mais informações → Executar assim mesmo** (o jogo não tem assinatura digital). |
+| **Linux** (64 bits) | `BathroomMayhem-linux-x86_64.tar.gz` | `tar -xzf BathroomMayhem-linux-x86_64.tar.gz && ./BathroomMayhem.x86_64` |
+| **macOS** (Intel e Apple Silicon) | `BathroomMayhem-macos-universal.zip` | Extraia, clique com o botão direito em **Bathroom Mayhem.app → Abrir** na primeira vez. |
+| **Android** | `BathroomMayhem-android*.apk` | Copie para o celular e instale, permitindo "instalar apps desconhecidos". |
+
+O recorde fica salvo no aparelho.
+
+## 🛠️ Rodar a partir do código
+
+Precisa do [Godot 4.7](https://godotengine.org/download) (versão padrão, não a .NET).
 
 ```bash
-godot --path .
+git clone https://github.com/igonozoid/Bathroom-Mayhem.git
 ```
 
-Toque/clique ou espaço: pular (segurar = mais alto) · arrastar para baixo ou seta para baixo: deslizar · toque duplo ou `F`: alívio · `R`: reiniciar.
+```bash
+cd Bathroom-Mayhem && godot --path .
+```
 
-## Estrutura
+Ou abra o Godot, clique em **Importar** e escolha `project.godot`.
+
+As artes antigas em `assets/` e `references/` usam Git LFS e não são usadas pelo jogo. Para clonar
+sem elas:
+
+```bash
+GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/igonozoid/Bathroom-Mayhem.git
+```
+
+### Estrutura
 
 | Arquivo | Função |
 | --- | --- |
@@ -34,24 +133,65 @@ Toque/clique ou espaço: pular (segurar = mais alto) · arrastar para baixo ou s
 | `gfx/` | luz 2D, pós-processamento (shader do HollowVeil), emblema e logo |
 | `fontes/` | Noto Serif Display Black, do logo (SIL OFL 1.1) |
 | `icones/` | ícone do jogo, gerado a partir do emblema |
-| `docs/itch/` | página do itch.io: textos, imagens e scripts que as geram |
+| `docs/itch/` | página do itch.io: textos, imagens e o script que as monta |
 | `tools/itch/` | captura das imagens da página pelo próprio jogo |
-| `assets/` | sprites do protótipo anterior; não são usados pelo jogo |
 
-## Documentação
+### Conferir
 
-- [Cânone do projeto](CANON.md)
-- [Art Bible](ART_BIBLE.md)
-- [Escopo](SCOPE.md)
-- [Tarefas](TASKS.md)
-- [Decisões](DECISIONS.md)
-- [Histórico de mudanças](CHANGELOG.md)
-- [Portões de qualidade](QUALITY_GATES.md)
-- [Distribuição de testes](DISTRIBUTION.md)
-- [Configuração do GitHub e itch.io](GIT_AND_ITCH_SETUP.md)
-- [Página do itch.io](docs/itch/PAGINA.md)
-- [Créditos e componentes de terceiros](THIRD_PARTY_NOTICES.md)
-- [Manifesto de assets (arquivo)](ASSET_MANIFEST.md)
-- [Entrada de referências do chat 00](references/from_chat_00/README.md)
+```bash
+godot --headless --path . --quit-after 300
+```
 
-Documentos históricos, superados pela direção atual: [plano de 7 dias](PLAN_7_DAYS.md), [recuperação](RECOVERY_PLAN.md), [reinício da produção visual](ART_PIPELINE_RESET.md), [plano de arte do prólogo](PROLOGUE_ART_PLAN.md) e [especificação de animação](CHARACTER_ANIMATION_SPEC.md).
+A saída não pode ter `ERROR` nem `SCRIPT ERROR`.
+
+### Exportar
+
+Com os modelos de exportação do Godot 4.7.2 instalados:
+
+```bash
+godot --headless --path . --export-release "Windows Desktop" build/windows/BathroomMayhem.exe
+```
+
+Os presets são `Linux`, `Windows Desktop`, `macOS` e `Android`. Detalhes em [DISTRIBUTION.md](DISTRIBUTION.md).
+
+### Builds automáticos e releases
+
+O GitHub Actions ([build.yml](.github/workflows/build.yml)) confere o jogo e exporta as quatro
+plataformas a cada push. Para publicar uma versão nova:
+
+```bash
+git tag v0.3.0 && git push origin v0.3.0
+```
+
+Os arquivos aparecem sozinhos em **Releases** e no **itch.io** alguns minutos depois (o envio ao
+itch usa o secret `BUTLER_API_KEY` e a variável `ITCH_GAME`; veja [docs/itch/PAGINA.md](docs/itch/PAGINA.md)).
+
+### Arte da página do itch.io
+
+O próprio jogo joga sozinho e captura as telas; um script monta capa, banner, ícones e GIFs:
+
+```bash
+godot --path . --fixed-fps 60 res://tools/itch/captura.tscn
+```
+
+```bash
+python3 docs/itch/make_itch_art.py
+```
+
+## 🗺️ Próximos passos
+
+Áudio, pausa, teste em celulares reais e trechos visuais diferentes ao longo dos 340 metros estão em
+[TASKS.md](TASKS.md).
+
+## 📚 Documentação
+
+- [CANON.md](CANON.md) — regras do jogo: controles, pressão, itens, obstáculos e fim de partida.
+- [ART_BIBLE.md](ART_BIBLE.md) — direção visual, paleta, camadas, Luana e marca.
+- [DECISIONS.md](DECISIONS.md) · [CHANGELOG.md](CHANGELOG.md) · [SCOPE.md](SCOPE.md)
+
+O protótipo anterior, em sprites, está preservado na tag `prototipo-sprites`.
+
+## Créditos
+
+Criado por **igonozoid**, com Godot 4 e GDScript. Arte desenhada por código. Fonte do logo:
+Noto Serif Display (SIL OFL 1.1).
