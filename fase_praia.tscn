@@ -7,6 +7,8 @@
 [ext_resource type="Script" path="res://gfx/pos_processo.gd" id="5_pospr"]
 [ext_resource type="Script" path="res://placar.gd" id="6_placar"]
 [ext_resource type="Script" path="res://menu.gd" id="7_menu"]
+[ext_resource type="Script" path="res://gfx/respingos_tela.gd" id="8_resp"]
+[ext_resource type="Script" path="res://ui/pausa.gd" id="9_pausa"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2mi3n"]
 size = Vector2(100000, 150)
@@ -18,7 +20,7 @@ height = 105.0
 [node name="FasePraia" type="Node2D" unique_id=528251803]
 
 [node name="Anoitecer" type="CanvasModulate" parent="."]
-color = Color(0.68, 0.62, 0.7, 1)
+color = Color(1, 0.97, 0.94, 1)
 
 [node name="Fundo" type="Node2D" parent="."]
 z_index = -10
@@ -60,3 +62,11 @@ script = ExtResource("6_placar")
 [node name="Menu" type="CanvasLayer" parent="."]
 layer = 10
 script = ExtResource("7_menu")
+
+[node name="RespingosTela" type="CanvasLayer" parent="."]
+layer = 7
+script = ExtResource("8_resp")
+
+[node name="Pausa" type="CanvasLayer" parent="."]
+layer = 11
+script = ExtResource("9_pausa")

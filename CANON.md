@@ -29,10 +29,10 @@ Luana corre automaticamente para a direita. O jogador não controla direção ho
 
 ## Controles de uma mão
 
-- toque curto: pulo baixo;
-- toque segurado: pulo alto;
+- arrastar para cima: pulo (segurar o dedo: pulo alto);
 - arrastar para baixo: deslizar (no ar, derruba Luana e o deslize começa ao tocar o chão);
-- toque duplo: `Controlled Relief`;
+- toque duplo sem arrastar: peido de alívio (`Controlled Relief`), sem pular junto;
+- botão II, Esc, P ou "voltar" do Android: pausa;
 - toque na tela de resultado: reinício imediato.
 
 Teclado, para desenvolvimento:
@@ -78,7 +78,7 @@ Pontuação humorística, mostrada no fim. Não funcionam como vida.
 ### Fim de partida
 
 - banheiro a 340 m (50 px = 1 m): vitória "SANTO TRONO!";
-- obstáculo ou Code Brown: Luana cai e a praia reage (banhistas correm, vomitam ou choram; gaivotas fogem).
+- obstáculo ou Code Brown: Luana cai do jeito de cada obstáculo (castelo: de cara, bunda para cima; cachorro: cambalhota e sentada de pernas para o ar; banhista: estrela girando e escorpião; gaivota: de costas pedalando; Code Brown: trava de pernas cruzadas e explode), jorra, e a praia reage (banhistas correm, vomitam ou choram; gaivotas fogem).
 
 ## Pilares
 
@@ -94,8 +94,8 @@ Pontuação humorística, mostrada no fim. Não funcionam como vida.
 
 Feito: auto-run, pulo variável, deslize, Pressure, alívio, papel, água e café, quatro obstáculos, banhistas que reagem, banheiro com vitória, derrota, recorde e reinício por toque.
 
-Também feito: abertura com emblema e logo, menu e tutorial (mostrado na primeira partida); depois da primeira partida, o reinício vai direto para a corrida.
+Também feito: menu com configurações (volumes, efeitos de tela, partículas, vibração, apagar recorde), pausa, barra de pressão animada com mapa de avanço; abertura com emblema e logo, menu e tutorial (mostrado na primeira partida); depois da primeira partida, o reinício vai direto para a corrida.
 
 Som: trilha procedural que acelera com a pressão, ondas e efeitos para cada ação; liga e desliga no menu.
 
-Falta: pausa, teste em celular, exportação e publicação.
+Falta: teste em celular, exportação e publicação.

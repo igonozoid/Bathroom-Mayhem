@@ -6,6 +6,7 @@ const ESPERA := 1.6      # a queda aparece antes do cartão
 const TRAVA := 0.35      # evita reiniciar com um toque que já vinha
 const ARQUIVO := "user://recorde.cfg"
 const COBRE := Color("b0703c")
+const BarraPressao := preload("res://gfx/barra_pressao.gd")
 const CREME := Color("ffe9c8")
 
 var inicio_x := 0.0
@@ -15,13 +16,14 @@ var tempo_fim := -1.0
 var reiniciando := false
 
 var rotulo: Label
-var rotulo_recorde: Label
 var cartao: Control
 var titulo: Label
 var resultado: Label
 var dica: Label
-var barra: ColorRect
-var estagio: Label
+var barra_topo
+var pausar: Button
+
+signal pausa_pedida
 var alivio: Label
 var aviso: Label
 var aviso_t := 0.0
@@ -40,33 +42,40 @@ func _ready() -> void:
 		luana.disaster_happened.connect(func(_p): _fim(false))
 		luana.won.connect(func(): _fim(true))
 		gerente.evento.connect(_avisa)
-	rotulo = _rotulo(self, Rect2(18, 22, 160, 34), 26, CREME, HORIZONTAL_ALIGNMENT_LEFT)
-	rotulo_recorde = _rotulo(self, Rect2(182, 28, 160, 24), 14, Color("e0b07a"), HORIZONTAL_ALIGNMENT_RIGHT)
-	var fundo := ColorRect.new()
-	fundo.position = Vector2(18, 60)
-	fundo.size = Vector2(324, 14)
-	fundo.color = COBRE
-	add_child(fundo)
-	var vazio := ColorRect.new()
-	vazio.position = Vector2(20, 62)
-	vazio.size = Vector2(320, 10)
-	vazio.color = Color(0.07, 0.04, 0.09)
-	add_child(vazio)
-	barra = ColorRect.new()
-	barra.position = Vector2(20, 62)
-	barra.size = Vector2(0, 10)
-	add_child(barra)
-	for c in [fundo, vazio, barra]:
-		c.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	estagio = _rotulo(self, Rect2(18, 76, 150, 20), 13, CREME, HORIZONTAL_ALIGNMENT_LEFT)
-	alivio = _rotulo(self, Rect2(150, 76, 192, 20), 13, CREME, HORIZONTAL_ALIGNMENT_RIGHT)
-	aviso = _rotulo(self, Rect2(0, 108, 360, 48), 17, CREME, HORIZONTAL_ALIGNMENT_CENTER)
+	barra_topo = BarraPressao.new()
+	barra_topo.position = Vector2(10, 46)
+	barra_topo.size = Vector2(340, 80)
+	barra_topo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	barra_topo.luana = luana
+	barra_topo.gerente = gerente
+	barra_topo.inicio_x = inicio_x
+	barra_topo.recorde_m = recorde
+	add_child(barra_topo)
+	rotulo = _rotulo(self, Rect2(16, 8, 160, 34), 26, CREME, HORIZONTAL_ALIGNMENT_LEFT)
+	rotulo.add_theme_font_override("font", preload("res://fontes/NotoSerifDisplay-Black.ttf"))
+	alivio = _rotulo(self, Rect2(150, 120, 196, 20), 13, CREME, HORIZONTAL_ALIGNMENT_RIGHT)
+	aviso = _rotulo(self, Rect2(0, 150, 360, 48), 17, CREME, HORIZONTAL_ALIGNMENT_CENTER)
+	pausar = Button.new()
+	pausar.text = "II"
+	pausar.position = Vector2(312, 8)
+	pausar.size = Vector2(38, 34)
+	pausar.focus_mode = Control.FOCUS_NONE
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(0.1, 0.05, 0.12, 0.75)
+	sb.border_color = COBRE
+	sb.set_border_width_all(2)
+	sb.set_corner_radius_all(8)
+	for e in ["normal", "hover", "pressed"]:
+		pausar.add_theme_stylebox_override(e, sb)
+	pausar.add_theme_font_size_override("font_size", 16)
+	pausar.pressed.connect(func(): pausa_pedida.emit())
+	add_child(pausar)
 	_monta_cartao()
 
 
 ## Chamado pelo menu quando a corrida começa.
 func comecou() -> void:
-	_avisa("Toque: pular · Toque duplo: alívio\nArraste para baixo: deslizar", CREME, 3.5)
+	_avisa("Arraste para cima: pular · para baixo: deslizar\nToque duplo: peido de alívio", CREME, 3.5)
 
 
 func _avisa(texto: String, cor: Color, tempo: float = 1.3) -> void:
@@ -99,17 +108,20 @@ func _rotulo(pai: Node, r: Rect2, tam: int, cor: Color, alinha: HorizontalAlignm
 
 func _monta_cartao() -> void:
 	var p := Panel.new()
-	p.position = Vector2(40, 130)
-	p.size = Vector2(280, 176)
+	p.position = Vector2(26, 150)
+	p.size = Vector2(308, 200)
 	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var s := StyleBoxFlat.new()
 	s.bg_color = Color(0.07, 0.04, 0.09, 0.9)
 	s.border_color = COBRE
 	s.set_border_width_all(2)
 	p.add_theme_stylebox_override("panel", s)
-	titulo = _rotulo(p, Rect2(0, 14, 280, 34), 24, Color("f08a4c"), HORIZONTAL_ALIGNMENT_CENTER)
-	resultado = _rotulo(p, Rect2(0, 52, 280, 78), 17, CREME, HORIZONTAL_ALIGNMENT_CENTER)
-	dica = _rotulo(p, Rect2(0, 136, 280, 26), 15, Color("e0b07a"), HORIZONTAL_ALIGNMENT_CENTER)
+	titulo = _rotulo(p, Rect2(10, 8, 288, 58), 21, Color("f08a4c"), HORIZONTAL_ALIGNMENT_CENTER)
+	titulo.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	titulo.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	titulo.add_theme_font_override("font", preload("res://fontes/NotoSerifDisplay-Black.ttf"))
+	resultado = _rotulo(p, Rect2(0, 70, 308, 82), 17, CREME, HORIZONTAL_ALIGNMENT_CENTER)
+	dica = _rotulo(p, Rect2(0, 162, 308, 26), 15, Color("e0b07a"), HORIZONTAL_ALIGNMENT_CENTER)
 	dica.text = "Toque para tentar de novo"
 	p.visible = false
 	add_child(p)
@@ -120,13 +132,7 @@ func _process(delta: float) -> void:
 	if luana and tempo_fim < 0.0:
 		metros = maxi(0, int((luana.global_position.x - inicio_x) / PX_POR_METRO))
 		rotulo.text = "%d m" % metros
-		rotulo_recorde.text = "WC em %d m" % maxi(0, int((gerente.META_X - luana.global_position.x) / PX_POR_METRO))
-		alivio.text = "TOQUE DUPLO: ALÍVIO" if luana.relief_cooldown <= 0.0 else "ALÍVIO EM %.1f s" % luana.relief_cooldown
-	if luana:
-		var k: float = luana.pressure / 100.0
-		barra.size.x = 320.0 * k
-		barra.color = Color("58cdbf").lerp(Color("f2b24a"), clampf(k * 2.0, 0.0, 1.0)).lerp(Color("f0413c"), clampf(k * 2.0 - 1.0, 0.0, 1.0))
-		estagio.text = _estagio(luana.pressure)
+		alivio.text = "TOQUE DUPLO: PEIDAR" if luana.relief_cooldown <= 0.0 else "PUM RECARREGANDO %.1f s" % luana.relief_cooldown
 	aviso_t -= delta
 	aviso.modulate.a = clampf(aviso_t * 3.0, 0.0, 1.0)
 	if tempo_fim < 0.0:

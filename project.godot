@@ -14,11 +14,13 @@ config/name="Bathroom Mayhem"
 run/main_scene="res://fase_praia.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icones/icone_256.png"
+config/quit_on_go_back=false
 boot_splash/bg_color=Color(0.078, 0.047, 0.118, 1)
 boot_splash/show_image=false
 
 [autoload]
 
+Config="*res://config.gd"
 Som="*res://audio/som.gd"
 
 [display]

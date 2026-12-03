@@ -73,8 +73,8 @@ um quiosque vendendo café.
 
 **Bathroom Mayhem: Full Pressure** é um auto-runner 2D jogado em retrato, com uma mão só.
 
-- **Toque** para pular (segure para ir mais alto), **arraste para baixo** para deslizar sob as
-  gaivotas e dê **toque duplo** para um *alívio controlado*.
+- **Arraste para cima** para pular (segure para ir mais alto), **arraste para baixo** para deslizar sob as
+  gaivotas e dê **toque duplo** para um *peido de alívio*.
 - **A pressão só sobe.** Papel higiênico e água de coco ajudam; café é péssima ideia.
 - **O alívio tem preço:** baixa a pressão, custa dignidade e espanta quem estiver por perto.
 - **Perder também é espetáculo:** os banhistas correm, vomitam ou choram, e as gaivotas fogem.
@@ -92,8 +92,8 @@ meters of sand, sandcastles, dogs, sunbathers, low-flying seagulls — and a kio
 
 **Bathroom Mayhem: Full Pressure** is a one-handed 2D auto-runner played in portrait.
 
-- **Tap** to jump (hold to go higher), **swipe down** to slide under seagulls, **double-tap**
-  for a *controlled relief*.
+- **Swipe up** to jump (hold to go higher), **swipe down** to slide under seagulls, **double-tap**
+  for a *relief fart*.
 - **The pressure only rises.** Toilet paper and coconut water help; coffee is a terrible idea.
 - **Relief has a price:** it lowers the pressure, costs dignity and scares everyone nearby.
 - **Losing is a show too:** beachgoers run, throw up or cry, and the seagulls flee.
@@ -106,7 +106,7 @@ Everything — characters, scenery, lighting and UI — is drawn in code, with n
 
 | Ação | Toque | Teclado |
 |---|---|---|
-| Pular / jump | toque (segure: mais alto) | espaço ou ↑ |
+| Pular / jump | arrastar para cima (segure: mais alto) | espaço ou ↑ |
 | Deslizar / slide | arrastar para baixo | ↓ |
 | Alívio / relief | toque duplo | F |
 | Reiniciar / restart | toque na tela de fim | R |

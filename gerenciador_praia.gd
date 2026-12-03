@@ -17,6 +17,7 @@ const VOO := 688.0
 const ALTO := 420.0
 const VERMELHO := Color("ff4a3a")
 const Luz := preload("res://gfx/luz.gd")
+const Fx := preload("res://gfx/fx.gd")
 
 signal evento(texto: String, cor: Color)
 
@@ -40,6 +41,7 @@ func _process(delta: float) -> void:
 
 	_update_seagulls(delta)
 	_update_npcs(delta)
+	_apresenta()
 	_descarta()
 	if luana.current_state == luana.State.RUNNING:
 		_update_obstacles()
@@ -73,6 +75,25 @@ func _spawn_beach_elements(x_pos: float) -> void:
 			"splats": []
 		})
 
+## Cada um se anuncia quando entra na tela: au-au, ronco, "yep!"...
+func _apresenta() -> void:
+	if luana.current_state != luana.State.RUNNING:
+		return
+	var x: float = luana.global_position.x
+	for obs in obstacles:
+		if not obs.get("visto", false) and obs["pos"].x - x < 440.0:
+			obs["visto"] = true
+			match obs["type"]:
+				"dog": Som.tocar("latido", -4.0, randf_range(0.9, 1.15))
+				"tourist": Som.tocar("ronco_sono", -6.0)
+				"castle": Som.tocar("crianca", -9.0, randf_range(0.9, 1.2))
+	for npc in npcs:
+		if not npc.get("visto", false) and npc["pos"].x - x < 400.0:
+			npc["visto"] = true
+			var tom := 1.25 if npc["sex"] == 1 else 0.9
+			Som.tocar(["yep", "opa"][randi() % 2], -7.0, tom * randf_range(0.92, 1.08))
+
+
 ## O que ficou bem para trás sai da memória.
 func _descarta() -> void:
 	var limite: float = luana.global_position.x - 700.0
@@ -87,13 +108,21 @@ func _update_obstacles() -> void:
 	for obs in obstacles:
 		var meia := 36.0 if obs["type"] == "tourist" else 28.0
 		if absf(x - obs["pos"].x) < meia and pes > obs["pos"].y - 36.0:
-			luana.trigger_fail("TROMBOU NO CAOS!")
+			match obs["type"]:
+				"dog":
+					luana.trigger_fail("O CARAMELO PASSOU!", "cachorro")
+					Som.tocar("latido")
+				"tourist":
+					luana.trigger_fail("VOOU SOBRE O BANHISTA!", "banhista")
+				_:
+					luana.trigger_fail("TROPEÇOU NO CASTELO!", "tropeco")
 			return
 	for g in seagulls:
 		if g["panicked"] or luana.slide_k > 0.5:
 			continue
 		if absf(x - g["pos"].x) < 34.0 and pes > g["pos"].y - 12.0:
-			luana.trigger_fail("A GAIVOTA TE PEGOU!")
+			luana.trigger_fail("A GAIVOTA TE PEGOU!", "gaivota")
+			g["panicked"] = true
 			return
 
 func _update_itens() -> void:
@@ -105,6 +134,7 @@ func _update_itens() -> void:
 		if absf(x - it["pos"].x) > 46.0 or it["pos"].y - 18.0 > pes or it["pos"].y + 18.0 < topo:
 			continue
 		itens.remove_at(i)
+		Fx.brilho(self, it["pos"], Color("ff6a4a") if it["type"] == "coffee" else Color("ffe27a"))
 		match it["type"]:
 			"paper":
 				Som.tocar("papel")
@@ -145,7 +175,7 @@ func _on_luana_relieved(origem: Vector2) -> void:
 		if absf(g["pos"].x - origem.x) < 330.0 and not g["panicked"]:
 			g["panicked"] = true
 			luana.mayhem += 1
-	evento.emit("ALÍVIO CONTROLADO  -24", Color("a7f4c0"))
+	evento.emit("PRRRRRT!  -24 de pressão", Color("b7e36a"))
 
 func _on_luana_disaster(origin_pos: Vector2) -> void:
 	for g in seagulls:
@@ -155,13 +185,18 @@ func _on_luana_disaster(origin_pos: Vector2) -> void:
 	for npc in npcs:
 		if npc["pos"].distance_to(origin_pos) < 420.0:
 			var reaction = randi() % 3
+			var tom := 1.25 if npc["sex"] == 1 else 0.9
+			var atraso := randf_range(0.1, 0.6)
 			if reaction == 0:
 				npc["state"] = "run"
 				npc["vel"].x = 320.0 if npc["pos"].x >= origin_pos.x else -320.0
+				get_tree().create_timer(atraso).timeout.connect(Som.tocar.bind("grito_npc", -3.0, tom * randf_range(0.9, 1.1)))
 			elif reaction == 1:
 				npc["state"] = "vomit"
+				get_tree().create_timer(atraso + 0.3).timeout.connect(Som.tocar.bind("vomito", -1.0, tom * randf_range(0.85, 1.05)))
 			else:
 				npc["state"] = "cry"
+				get_tree().create_timer(atraso).timeout.connect(Som.tocar.bind("choro", -4.0, tom * randf_range(0.9, 1.1)))
 
 func _update_npcs(delta: float) -> void:
 	for npc in npcs:

@@ -3,6 +3,7 @@ extends CanvasLayer
 ## Depois de uma partida, o reinício volta direto para a corrida.
 
 const Logo := preload("res://gfx/logo.gd")
+const Config_UI := preload("res://ui/configuracoes.gd")
 const FONTE := preload("res://fontes/NotoSerifDisplay-Black.ttf")
 const ARQUIVO := "user://recorde.cfg"
 const COBRE := Color("b0703c")
@@ -50,19 +51,21 @@ func _ready() -> void:
 	logo.position = Vector2(0, 40)
 	logo.size = Vector2(360, 300)
 	tela_menu.add_child(logo)
-	jogar = _botao(tela_menu, "JOGAR", Rect2(146, 418, 180, 52), 24)
+	jogar = _botao(tela_menu, "JOGAR", Rect2(146, 392, 180, 52), 24)
 	jogar.pressed.connect(_jogar)
-	var como := _botao(tela_menu, "COMO JOGAR", Rect2(156, 482, 160, 40), 16)
+	var como := _botao(tela_menu, "COMO JOGAR", Rect2(156, 454, 160, 38), 15)
 	como.pressed.connect(_mostra_tutorial.bind(false))
-	var som := _botao(tela_menu, _texto_som(), Rect2(176, 562, 120, 30), 13)
-	som.pressed.connect(func():
-		Som.alterna()
-		som.text = _texto_som()
-		Som.tocar("clique"))
-	for b in [jogar, como]:
+	var cfg_b := _botao(tela_menu, "CONFIGURAÇÕES", Rect2(156, 500, 160, 38), 14)
+	cfg_b.pressed.connect(_abre_config)
+	var botoes := [jogar, como, cfg_b]
+	if OS.has_feature("pc"):
+		var sair := _botao(tela_menu, "SAIR", Rect2(186, 546, 100, 32), 13)
+		sair.pressed.connect(func(): get_tree().quit())
+		botoes.append(sair)
+	for b in botoes:
 		b.pressed.connect(Som.tocar.bind("clique"))
 	if recorde > 0:
-		_texto(tela_menu, "RECORDE %d m" % recorde, Rect2(146, 528, 180, 24), 14, Color("e0b07a"))
+		_texto(tela_menu, "RECORDE %d m" % recorde, Rect2(146, 362, 180, 24), 14, Color("f6c445"))
 	_texto(tela_menu, "Um jogo IGNF Lab · feito em Godot", Rect2(0, 600, 360, 20), 11, Color(1, 0.9, 0.8, 0.55))
 	tela_tutorial = _monta_tutorial()
 	tela_tutorial.visible = false
@@ -79,8 +82,15 @@ func _process(delta: float) -> void:
 			jogar.scale = Vector2.ONE * (1.0 + 0.03 * sin(t * 4.0))
 
 
-func _texto_som() -> String:
-	return "SOM: LIGADO" if Som.ligado else "SOM: DESLIGADO"
+func _abre_config() -> void:
+	tela_menu.visible = false
+	var c := Config_UI.new()
+	raiz.add_child(c)
+	c.foca()
+	c.fechou.connect(func():
+		c.queue_free()
+		tela_menu.visible = true
+		jogar.grab_focus())
 
 
 func _jogar() -> void:
@@ -179,9 +189,9 @@ func _monta_tutorial() -> Control:
 	var titulo := _texto(c, "COMO JOGAR", Rect2(24, 82, 312, 40), 24, Color("f08a4c"))
 	titulo.add_theme_font_override("font", FONTE)
 	var linhas := [
-		["toque", "Toque: pulo baixo\nSegure: pulo alto"],
+		["cima", "Arraste para cima: pular\nSegure o dedo: pulo mais alto"],
 		["arrasta", "Arraste para baixo: deslizar\n(passa sob a gaivota)"],
-		["duplo", "Toque duplo: alívio\n-24 de pressão, custa dignidade"],
+		["duplo", "Toque duplo: peido de alívio\n-24 de pressão, custa dignidade"],
 		["itens", "Papel e água de coco ajudam.\nCafé é péssima ideia."],
 	]
 	for i in linhas.size():
@@ -227,6 +237,11 @@ class _Icone extends Control:
 		draw_circle(Vector2(32, 32), 31, Color("2c8f92"))
 		draw_circle(Vector2(32, 32), 28, Color("143c48"))
 		match tipo:
+			"cima":
+				var k := fmod(t, 1.2) / 1.2
+				for i in 3:
+					draw_rect(Rect2(28, 34 - i * 7, 8, 3), Color(1, 0.9, 0.6, 0.3 + i * 0.25))
+				_mao(Vector2(32, 54 - k * 12))
 			"toque":
 				var k := fmod(t, 1.2) / 1.2
 				draw_arc(Vector2(32, 22), 6 + k * 14, 0, TAU, 20, Color(1, 0.9, 0.6, 1.0 - k), 2.0)

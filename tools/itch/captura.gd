@@ -16,6 +16,7 @@ var etapa := 0
 var fotos := {}
 var t_solta := -1
 var t_arrasta := -1
+var t_cima := -1
 var gif := ""
 var gif_n := 0
 
@@ -52,10 +53,10 @@ func _toque(b: bool) -> void:
 	Input.parse_input_event(e)
 
 
-func _arrasta() -> void:
+func _arrasta(y: float = 600.0) -> void:
 	var e := InputEventScreenDrag.new()
 	e.index = 0
-	e.position = Vector2(270, 600)
+	e.position = Vector2(270, y)
 	Input.parse_input_event(e)
 
 
@@ -65,6 +66,8 @@ func _robo(l, g) -> void:
 		_toque(false)
 	if n == t_arrasta:
 		_arrasta()
+	if n == t_cima:
+		_arrasta(300.0)
 	if l.current_state != 0 or not l.grounded or l.touch_id >= 0 or l.slide_time > 0.0:
 		return
 	var x: float = l.global_position.x
@@ -73,19 +76,18 @@ func _robo(l, g) -> void:
 		var d: float = o["pos"].x - x
 		if d > 0 and d < v * 0.42:
 			_toque(true)
+			t_cima = n + 1
 			t_solta = n + 20
 			return
 	for o in g.seagulls:
 		var d: float = o["pos"].x - x
 		if not o["panicked"] and d > 0 and d < v * 0.36:
 			_toque(true)
-			t_arrasta = n + 3
-			t_solta = n + 6
+			t_arrasta = n + 1
+			t_solta = n + 4
 			return
 	if l.pressure > 70 and l.relief_cooldown <= 0.0:
-		l.last_tap = l.anim_t
-		_toque(true)
-		t_solta = n + 2
+		l.relief()
 
 
 func _process(_d: float) -> void:
@@ -153,7 +155,7 @@ func _process(_d: float) -> void:
 			if n == 230:
 				gif = "gif_desastre"
 				gif_n = 0
-				l.trigger_fail("TROMBOU NO CAOS!")
+				l.trigger_fail("VOOU SOBRE O BANHISTA!", "banhista")
 			if gif == "gif_desastre" and gif_n >= 60:
 				gif = ""
 			if n == 330:

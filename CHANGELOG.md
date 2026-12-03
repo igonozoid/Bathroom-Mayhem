@@ -6,11 +6,20 @@ Mudanças relevantes no projeto e em sua documentação.
 
 ### Adicionado
 
+- Cinco quedas diferentes (castelo, cachorro, banhista, gaivota e Code Brown), com o corpo girando e poses esdrúxulas no chão.
+- Sons de grito, vômito, choro, peido de verdade, jato jorrando, latido, ronco de quem dorme, "yep!" e "opa!"; cada um se anuncia ao aparecer.
+- Respingos que grudam na tela e escorrem, poeira, estrelinhas, brilhos e nuvem de peido (adaptados do IRONVEIL); vibração no celular.
+- Barra de pressão grossa e animada, com barriguinha aflita, e mapa de avanço até o WC com a marca do recorde.
+- Menu com configurações e sair; pausa (botão, Esc, P, "voltar" do Android, app em segundo plano).
+- Busto com balanço.
+
 - Som todo gerado por código (`audio/som.gd`): trilha praiana em loop que fica abafada no menu, acelera com a pressão e freia como fita na queda; ondas do mar; efeitos de pulo, deslize, itens, gaivota, ronco, coração, alívio, queda, vitória e descarga; botão de som no menu.
 - Destaque dos perigos à frente: anel vermelho pulsando no chão e placa de "!"; halo vermelho no café.
 
 ### Mudado
 
+- Pulo agora é arrastar para cima; o toque duplo dá o peido sem pular junto.
+- Praia na hora dourada: céu azul, mar turquesa, areia clara, menos vinheta.
 - A gaivota entra alta, contra o céu, e mergulha em curva até a altura da cabeça, com sombra no chão e contorno escuro.
 
 ## 2026-12-02

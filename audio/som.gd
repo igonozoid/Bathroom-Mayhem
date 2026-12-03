@@ -10,11 +10,11 @@ extends Node
 const RATE := 22050
 const ARQUIVO := "user://recorde.cfg"
 
-var ligado := true
 var _sfx := {}
 var _players: Array[AudioStreamPlayer] = []
 var _musica: AudioStreamPlayer
 var _ondas: AudioStreamPlayer
+var _jorro: AudioStreamPlayer
 var _faixa: AudioStreamWAV
 var _tarefa := -1
 var _pcm := PackedFloat32Array()
@@ -26,9 +26,6 @@ var _rng := RandomNumberGenerator.new()
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	var cfg := ConfigFile.new()
-	if cfg.load(ARQUIVO) == OK:
-		ligado = bool(cfg.get_value("som", "ligado", true))
 	for nome in ["Musica", "Efeitos"]:
 		if AudioServer.get_bus_index(nome) < 0:
 			AudioServer.add_bus()
@@ -36,7 +33,6 @@ func _ready() -> void:
 			AudioServer.set_bus_name(idx, nome)
 			AudioServer.set_bus_send(idx, "Master")
 	var im := AudioServer.get_bus_index("Musica")
-	AudioServer.set_bus_volume_db(im, -2.0)
 	# Limitador na saída: nenhum efeito estoura, mesmo vários ao mesmo tempo.
 	var limite := AudioEffectHardLimiter.new()
 	limite.ceiling_db = -1.0
@@ -56,13 +52,19 @@ func _ready() -> void:
 	_ondas.bus = "Efeitos"
 	_ondas.volume_db = -9.0
 	add_child(_ondas)
-	_aplica_mudo()
+	_jorro = AudioStreamPlayer.new()
+	_jorro.bus = "Efeitos"
+	_jorro.volume_db = -3.0
+	add_child(_jorro)
+	_aplica_volumes()
+	Config.mudou.connect(_aplica_volumes)
 	# Sem placa de som (testes e CI), não sintetiza nada.
 	if DisplayServer.get_name() == "headless":
 		return
 	_rng.seed = 7
 	_gera_efeitos()
 	_ondas.stream = _wav(_fx_ondas(), true)
+	_jorro.stream = _wav(_fx_jorro(), true)
 	_ondas.play()
 	_rng.seed = 11
 	_tarefa = WorkerThreadPool.add_task(_gera_trilha)
@@ -130,23 +132,36 @@ func freia() -> void:
 	tw.tween_callback(_musica.stop)
 
 
+## Jato contínuo (água jorrando) enquanto dura o desastre.
+func jorro(ligar: bool) -> void:
+	if _jorro.stream == null:
+		return
+	if ligar:
+		_jorro.volume_db = -3.0
+		_jorro.play()
+	else:
+		var tw := create_tween()
+		tw.tween_property(_jorro, "volume_db", -40.0, 0.5)
+		tw.tween_callback(_jorro.stop)
+
+
+## Pausa: congela a trilha e o jorro (os cliques do menu continuam soando).
+func pausa(sim: bool) -> void:
+	_musica.stream_paused = sim
+	_jorro.stream_paused = sim
+
+
 func para() -> void:
 	_quer_musica = false
 	_musica.stop()
 
 
-func alterna() -> bool:
-	ligado = not ligado
-	var cfg := ConfigFile.new()
-	cfg.load(ARQUIVO)
-	cfg.set_value("som", "ligado", ligado)
-	cfg.save(ARQUIVO)
-	_aplica_mudo()
-	return ligado
-
-
-func _aplica_mudo() -> void:
-	AudioServer.set_bus_mute(0, not ligado)
+## Volumes das configurações (0 a 1).
+func _aplica_volumes() -> void:
+	for par in [["Musica", Config.musica, -2.0], ["Efeitos", Config.efeitos, 0.0]]:
+		var i := AudioServer.get_bus_index(par[0])
+		AudioServer.set_bus_volume_db(i, linear_to_db(maxf(float(par[1]), 0.0001)) + float(par[2]))
+		AudioServer.set_bus_mute(i, float(par[1]) <= 0.01)
 
 
 func _toca_faixa() -> void:
@@ -241,7 +256,18 @@ func _gera_efeitos() -> void:
 	_varre(b, 0.0, 0.55, 230.0, 85.0, 0.32, 2, 2.0)
 	_varre(b, 0.0, 0.55, 233.0, 87.0, 0.2, 2, 2.0)
 	_sfx["cafe"] = _wav(b)
-	_sfx["alivio"] = _wav(_fx_alivio())
+	_sfx["alivio"] = _wav(_fx_peido(0.75, 1.0))
+	_sfx["peidao"] = _wav(_fx_peido(1.5, 0.75))
+	_sfx["grito"] = _wav(_fx_voz(1.1, 560.0, 980.0, 420.0, [[850.0, 90.0, 1.0], [1250.0, 120.0, 0.7], [2800.0, 200.0, 0.3]], 6.0, 0.22))
+	_sfx["grito_npc"] = _wav(_fx_voz(0.8, 380.0, 620.0, 300.0, [[800.0, 90.0, 1.0], [1200.0, 120.0, 0.6], [2600.0, 200.0, 0.25]], 7.0, 0.22))
+	_sfx["gemido"] = _wav(_fx_voz(0.9, 300.0, 380.0, 220.0, [[400.0, 80.0, 1.0], [800.0, 100.0, 0.5], [2400.0, 200.0, 0.15]], 9.0, 0.16))
+	_sfx["vomito"] = _wav(_fx_vomito())
+	_sfx["choro"] = _wav(_fx_choro())
+	_sfx["latido"] = _wav(_fx_latido())
+	_sfx["yep"] = _wav(_fx_voz(0.22, 230.0, 330.0, 330.0, [[500.0, 80.0, 1.0], [1900.0, 150.0, 0.6], [2600.0, 200.0, 0.2]], 0.0, 0.2))
+	_sfx["opa"] = _wav(_fx_voz(0.32, 200.0, 260.0, 150.0, [[650.0, 90.0, 1.0], [1050.0, 110.0, 0.5], [2400.0, 200.0, 0.2]], 0.0, 0.2))
+	_sfx["ronco_sono"] = _wav(_fx_sono())
+	_sfx["crianca"] = _wav(_fx_voz(0.3, 420.0, 560.0, 520.0, [[700.0, 90.0, 1.0], [1700.0, 140.0, 0.6], [3000.0, 200.0, 0.2]], 0.0, 0.18))
 	_sfx["ronco"] = _wav(_fx_ronco())
 	b = _buf(0.5)
 	_varre(b, 0.0, 0.14, 70.0, 45.0, 0.7, 0, 5.0)
@@ -277,22 +303,127 @@ func _gera_efeitos() -> void:
 	_sfx["clique"] = _wav(b)
 
 
-## Pum cômico: dente de serra grave com o tom tremendo e um "brrr" na amplitude.
-func _fx_alivio() -> PackedFloat32Array:
-	var b := _buf(0.8)
+## Peido: pulsos de ar irregulares (o esfíncter "batendo") com tom que oscila
+## e cai, um ronco grave por baixo e um sopro de ar no fim.
+func _fx_peido(seg: float, tom: float) -> PackedFloat32Array:
+	var b := _buf(seg)
 	var fase := 0.0
-	var jitter := 0.0
+	var deriva := 0.0
+	var lp := 0.0
+	var lp2 := 0.0
+	var ar := 0.0
+	for i in b.size():
+		var x := float(i) / b.size()
+		deriva += (_rng.randf_range(-1.0, 1.0) - deriva) * 0.0015
+		var f := (95.0 + 40.0 * sin(x * TAU * 1.7) + deriva * 70.0) * lerpf(1.25, 0.7, x) * tom
+		fase += f / RATE
+		var ph := fmod(fase, 1.0)
+		# Pulso curto e assimétrico: soa como "bap-bap-bap" bem rápido.
+		var pulso := exp(-ph * 9.0) - 0.15
+		lp += (pulso - lp) * 0.35
+		lp2 += (lp - lp2) * 0.5
+		ar += (_rng.randf_range(-1.0, 1.0) - ar) * 0.12
+		var engasgo := 0.55 + 0.45 * absf(sin(x * TAU * (3.0 + 2.0 * x)))
+		var env := minf(1.0, x * 25.0) * (1.0 - smoothstep(0.82, 1.0, x))
+		b[i] = (lp2 * 1.4 * engasgo + ar * 0.25 * smoothstep(0.6, 1.0, x)) * env * 0.55
+	return b
+
+
+## Voz sintetizada: pulsos glotais filtrados por formantes (ressonadores).
+## f0/f1/f2: tom no início, no meio e no fim; vib: vibrato (Hz); amp: volume.
+func _fx_voz(seg: float, f0: float, f1: float, f2: float, formantes: Array, vib: float, amp: float) -> PackedFloat32Array:
+	var b := _buf(seg)
+	var fase := 0.0
+	var est := []
+	for fm in formantes:
+		est.append([0.0, 0.0])
+	for i in b.size():
+		var x := float(i) / b.size()
+		var f := lerpf(f0, f1, smoothstep(0.0, 0.3, x)) if x < 0.3 else lerpf(f1, f2, smoothstep(0.3, 1.0, x))
+		f *= 1.0 + 0.03 * sin(i / float(RATE) * TAU * vib)
+		fase += f / RATE
+		var ph := fmod(fase, 1.0)
+		var src := (1.0 - ph * 2.0) + _rng.randf_range(-0.15, 0.15)
+		var out := 0.0
+		for k in formantes.size():
+			var fm: Array = formantes[k]
+			var w: float = TAU * float(fm[0]) / RATE
+			var rr: float = exp(-PI * float(fm[1]) / RATE)
+			var e: Array = est[k]
+			var y: float = src * (1.0 - rr) + 2.0 * rr * cos(w) * float(e[0]) - rr * rr * float(e[1])
+			e[1] = e[0]
+			e[0] = y
+			out += y * float(fm[2])
+		var env := minf(1.0, x * 20.0) * (1.0 - smoothstep(0.7, 1.0, x))
+		b[i] = out * env * amp
+	return b
+
+
+## Vômito: "blé-é-argh" gorgolejante: voz grave com ruído e trepidação.
+func _fx_vomito() -> PackedFloat32Array:
+	var v := _fx_voz(0.9, 160.0, 120.0, 90.0, [[500.0, 120.0, 1.0], [900.0, 160.0, 0.6], [2200.0, 300.0, 0.2]], 0.0, 0.2)
+	var lp := 0.0
+	for i in v.size():
+		var x := float(i) / v.size()
+		lp += (_rng.randf_range(-1.0, 1.0) - lp) * 0.15
+		var gorgolejo := 0.5 + 0.5 * sin(i / float(RATE) * TAU * 23.0 + sin(i / float(RATE) * TAU * 3.0) * 4.0)
+		v[i] = (v[i] * gorgolejo + lp * 0.4 * smoothstep(0.25, 0.5, x) * (1.0 - x)) * 1.1
+	return v
+
+
+## Choro: "uáá-uá" em três soluços.
+func _fx_choro() -> PackedFloat32Array:
+	var b := _buf(1.2)
+	var pedacos := [[0.0, 0.45], [0.5, 0.25], [0.8, 0.4]]
+	for pd in pedacos:
+		var v := _fx_voz(pd[1], 420.0, 520.0, 360.0, [[700.0, 90.0, 1.0], [1100.0, 120.0, 0.6], [2700.0, 200.0, 0.2]], 8.0, 0.18)
+		var i0 := int(float(pd[0]) * RATE)
+		for i in v.size():
+			if i0 + i < b.size():
+				b[i0 + i] += v[i]
+	return b
+
+
+## Latido: "au-au", dois golpes de voz grave com ruído.
+func _fx_latido() -> PackedFloat32Array:
+	var b := _buf(0.55)
+	for k in 2:
+		var v := _fx_voz(0.16, 520.0, 420.0, 300.0, [[600.0, 140.0, 1.0], [1100.0, 180.0, 0.5], [2300.0, 300.0, 0.2]], 0.0, 0.3)
+		var i0 := int(k * 0.27 * RATE)
+		for i in v.size():
+			b[i0 + i] += v[i] + _rng.randf_range(-1.0, 1.0) * 0.06 * exp(-float(i) / RATE * 30.0)
+	return b
+
+
+## Ronco de quem dorme na toalha.
+func _fx_sono() -> PackedFloat32Array:
+	var b := _buf(1.0)
 	var lp := 0.0
 	for i in b.size():
 		var x := float(i) / b.size()
-		jitter += (_rng.randf_range(-1.0, 1.0) - jitter) * 0.002
-		var f := 82.0 * (1.0 + jitter * 3.0) * lerpf(1.15, 0.8, x)
-		fase += f / RATE
-		var s := fmod(fase, 1.0) * 2.0 - 1.0
-		lp += (s - lp) * 0.25
-		var brr := 0.65 + 0.35 * sin(i / float(RATE) * TAU * 27.0)
-		var env := minf(1.0, x * 30.0) * (1.0 - smoothstep(0.75, 1.0, x))
-		b[i] = (lp * 0.9 + _rng.randf_range(-1.0, 1.0) * 0.08) * brr * env * 0.4
+		lp += (_rng.randf_range(-1.0, 1.0) - lp) * 0.06
+		var vib := 0.6 + 0.4 * sin(i / float(RATE) * TAU * 38.0)
+		b[i] = lp * vib * sin(x * PI) * 1.2
+	return b
+
+
+## Água jorrando: ruído médio com pulsos irregulares; loop de 2 s.
+func _fx_jorro() -> PackedFloat32Array:
+	var b := _buf(2.0)
+	var lp := 0.0
+	var hp := 0.0
+	for i in b.size():
+		var x := float(i) / b.size()
+		var r := _rng.randf_range(-1.0, 1.0)
+		lp += (r - lp) * 0.35
+		var alto := lp - hp
+		hp += (lp - hp) * 0.02
+		var pulsos := 0.6 + 0.4 * absf(sin(x * TAU * 7.0 + sin(x * TAU * 3.0) * 2.0))
+		b[i] = (alto * 0.7 + lp * 0.25) * pulsos
+	var m := int(0.05 * RATE)
+	for i in m:
+		var k := float(i) / m
+		b[i] = lerpf(b[b.size() - m + i], b[i], k)
 	return b
 
 

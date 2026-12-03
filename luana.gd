@@ -5,7 +5,7 @@ const JUMP_VELOCITY = -620.0
 const FLOOR_Y = 805.0
 const SHORT_JUMP = -400.0
 const SLIDE_TIME = 0.6
-const SWIPE = 42.0
+const SWIPE = 26.0
 const DOUBLE_TAP = 0.28
 const RELIEF_COOLDOWN = 3.0
 const PRESSURE_RATE = 5.9
@@ -40,6 +40,7 @@ var slide_queued: bool = false
 var slide_k: float = 0.0
 var touch_id: int = -1
 var touch_from: Vector2 = Vector2.ZERO
+var touch_swiped: bool = false
 var last_tap: float = -10.0
 var fail_reason: String = ""
 var ronco_t: float = 2.0
@@ -55,9 +56,20 @@ const HAIR_SEGMENTS = 14
 const HAIR_SEG_LEN = 5.5
 
 var fail_timer: float = 0.0
+## Tipo de queda: tropeco, cachorro, banhista, gaivota ou code_brown.
+var fail_kind: String = "tropeco"
+var pose: Dictionary = {}
+var head_ang: float = 0.0
+var jorrando: bool = false
+## Busto: mola amortecida, excitada pelos passos, pulos e pousos.
+var bust_y: float = 0.0
+var bust_v: float = 0.0
+var _vy_antes: float = 0.0
 var anim_t: float = 0.0
 
 @onready var manchas = get_node_or_null("../Manchas")
+@onready var tela = get_node_or_null("../RespingosTela")
+const Fx := preload("res://gfx/fx.gd")
 
 signal disaster_happened(origin_pos: Vector2)
 signal relieved(origin_pos: Vector2)
@@ -79,25 +91,34 @@ func _input(event: InputEvent) -> void:
 	if current_state != State.RUNNING:
 		return
 	# O mouse chega como toque (emulate_touch_from_mouse), então basta tratar toque.
+	# Arrastar para cima: pulo (segurar: mais alto). Arrastar para baixo: deslize.
+	# Toque duplo sem arrastar: alívio — sem pular junto.
 	if event is InputEventScreenTouch:
 		if event.pressed:
 			if touch_id >= 0:
 				return
 			touch_id = event.index
 			touch_from = event.position
-			if anim_t - last_tap <= DOUBLE_TAP:
+			touch_swiped = false
+		elif event.index == touch_id:
+			touch_id = -1
+			if touch_swiped:
+				release_jump()
+			elif anim_t - last_tap <= DOUBLE_TAP:
 				last_tap = -10.0
 				relief()
 			else:
 				last_tap = anim_t
-				jump()
-		elif event.index == touch_id:
-			touch_id = -1
-			release_jump()
-	elif event is InputEventScreenDrag and event.index == touch_id and event.position.y - touch_from.y > SWIPE:
-		touch_from.y = INF
-		last_tap = -10.0
-		slide()
+	elif event is InputEventScreenDrag and event.index == touch_id and not touch_swiped:
+		var dy: float = event.position.y - touch_from.y
+		if dy < -SWIPE:
+			touch_swiped = true
+			last_tap = -10.0
+			jump()
+		elif dy > SWIPE:
+			touch_swiped = true
+			last_tap = -10.0
+			slide()
 	elif event.is_action_pressed("ui_accept") or event.is_action_pressed("ui_up"):
 		if not event.is_echo():
 			jump()
@@ -142,6 +163,7 @@ func relief() -> void:
 	pressure = maxf(0.0, pressure - 24.0)
 	dignity = maxi(0, dignity - 9)
 	_puff(to_global(_get_hip_pos() + Vector2(-12, -2)), Color(0.55, 0.62, 0.2, 0.6), 22, 130.0, 7.0)
+	Fx.fedor(get_parent(), to_global(_get_hip_pos() + Vector2(-10, -4)))
 	relieved.emit(global_position)
 
 func _puff(pos: Vector2, col: Color, amount: int, speed: float, size: float) -> void:
@@ -202,9 +224,34 @@ func _physics_process(delta: float) -> void:
 		lean_angle = lerp(lean_angle, 0.06, delta * 6.0)
 		bob_offset = 1.0 + sin(anim_t * 2.4) * 1.0
 	slide_k = move_toward(slide_k, 1.0 if sliding() else 0.0, delta * 9.0)
+	_mola_busto(delta)
 	anim_t += delta
 	_update_hair_physics(delta)
 	queue_redraw()
+
+## Poeira ao pousar; na queda, um baque com estrelinhas e o celular vibrando.
+func _pousou(vy: float) -> void:
+	var chao := Vector2(global_position.x, FLOOR_Y)
+	if current_state == State.TRIPPING_FAIL:
+		Fx.poeira(get_parent(), chao, 22)
+		Fx.estrelas(get_parent(), to_global(_get_head_pos()))
+		Som.tocar("queda", -6.0, 0.8)
+		Config.vibra(180)
+	elif vy > 300.0:
+		Fx.poeira(get_parent(), chao, 7)
+
+
+func _mola_busto(delta: float) -> void:
+	var dv := velocity.y - _vy_antes
+	_vy_antes = velocity.y
+	var forca := -bust_y * 520.0 - bust_v * 9.0
+	if current_state == State.RUNNING and grounded and slide_k < 0.5:
+		forca += -cos(walk_cycle * 2.0) * (260.0 + panic_level * 160.0)
+	elif current_state == State.READY:
+		forca += sin(anim_t * 4.8) * 40.0
+	bust_v += forca * delta + clampf(-dv, -900.0, 900.0) * 0.035
+	bust_y = clampf(bust_y + bust_v * delta, -2.4, 2.4)
+
 
 func _apply_virtual_floor(delta: float) -> void:
 	var target_y = FLOOR_Y - (52.0 * scale.y)
@@ -213,6 +260,8 @@ func _apply_virtual_floor(delta: float) -> void:
 	global_position += velocity * delta
 	if global_position.y >= target_y and velocity.y >= 0.0:
 		global_position.y = target_y
+		if not grounded:
+			_pousou(velocity.y)
 		velocity.y = 0.0
 		grounded = true
 		if slide_queued:
@@ -236,7 +285,7 @@ func _process_running(delta: float) -> void:
 		coracao_t = lerpf(0.85, 0.45, (pressure - 82.0) / 18.0)
 		Som.tocar("coracao", -4.0)
 	if pressure >= 100.0:
-		trigger_fail("CODE BROWN!")
+		trigger_fail("CODE BROWN!", "code_brown")
 		return
 	velocity.x = lerp(RUN_SPEED, RUN_SPEED * 1.45, panic_level)
 	_apply_virtual_floor(delta)
@@ -247,33 +296,188 @@ func _process_running(delta: float) -> void:
 		bob_offset = 0.0
 	lean_angle = lerp(lean_angle, 0.28 + panic_level * 0.22, delta * 10.0)
 
-func trigger_fail(reason: String = "TROMBOU!") -> void:
-	if current_state == State.TRIPPING_FAIL:
+## Cada coisa derruba Luana de um jeito. A queda sempre termina num desastre.
+func trigger_fail(reason: String = "TROMBOU!", kind: String = "tropeco") -> void:
+	if current_state == State.TRIPPING_FAIL or current_state == State.WON:
 		return
 	current_state = State.TRIPPING_FAIL
 	fail_reason = reason
-	Som.tocar("queda")
+	fail_kind = kind
 	Som.freia()
 	slide_time = 0.0
+	slide_k = 0.0
 	slide_queued = false
 	fail_timer = 0.0
 	grounded = false
-	velocity = Vector2(200.0, -210.0)
+	match kind:
+		"cachorro":
+			velocity = Vector2(170.0, -440.0)
+		"banhista":
+			velocity = Vector2(380.0, -380.0)
+		"gaivota":
+			velocity = Vector2(-70.0, -260.0)
+		"code_brown":
+			velocity = Vector2(velocity.x * 0.3, 0.0)
+			grounded = true
+		_:
+			velocity = Vector2(230.0, -200.0)
+	if kind == "code_brown":
+		Som.tocar("gemido")
+	else:
+		Som.tocar("queda")
+		Som.tocar("grito", -2.0, randf_range(0.95, 1.08))
+	_calcula_pose()
 	emit_signal("disaster_happened", global_position)
+
+## Quando começa o jato e quando ele para (segundos depois da queda).
+func _jato() -> Vector2:
+	match fail_kind:
+		"code_brown":
+			return Vector2(0.9, 3.2)
+		"cachorro":
+			return Vector2(0.45, 2.6)
+		"gaivota":
+			return Vector2(0.55, 2.6)
+	return Vector2(0.35, 2.4)
 
 func _process_fail(delta: float) -> void:
 	fail_timer += delta
+	var j := _jato()
+	if fail_kind == "code_brown" and fail_timer >= j.x and fail_timer - delta < j.x:
+		# O jato empurra Luana para a frente.
+		velocity = Vector2(260.0, -300.0)
+		grounded = false
+		Som.tocar("peidao")
 	if grounded:
-		velocity.x = move_toward(velocity.x, 0, 800 * delta)
+		velocity.x = move_toward(velocity.x, 0, (420.0 if fail_kind == "banhista" else 800.0) * delta)
+		rotation = lerp_angle(rotation, 0.0, minf(1.0, delta * 14.0))
 	_apply_virtual_floor(delta)
-	if fail_timer > 0.32 and fail_timer < 2.2:
-		for _i in range(5):
-			if not manchas:
-				break
-			var pos = to_global(_get_hip_pos() + Vector2(-13, -6))
-			var vel = Vector2(-1.0, -0.4).rotated(randf_range(-0.55, 0.25)) * randf_range(440.0, 840.0)
-			var cor = Color(0.44, 0.25, 0.09).lerp(Color(0.26, 0.14, 0.05), randf())
-			manchas.gota(pos, vel, randf_range(2.0, 5.0), cor, randf_range(1.5, 3.0))
+	_calcula_pose()
+	var jorra := fail_timer > j.x and fail_timer < j.y
+	if jorra and not jorrando:
+		Som.jorro(true)
+		if tela:
+			tela.respinga(get_global_transform_with_canvas() * _get_hip_pos(), 1.4)
+		Config.vibra(400)
+	elif not jorra and jorrando:
+		Som.jorro(false)
+	jorrando = jorra
+	if jorra and manchas:
+		var hip: Vector2 = pose["hip"]
+		var u: Vector2 = (pose["sh"] - hip).normalized()
+		var n := Vector2(-u.y, u.x)
+		var bunda := (-n * 0.85 - u * 0.5).normalized()
+		var origem := to_global(hip + bunda * 7.0)
+		var forca := 1.6 if fail_timer - j.x < 0.5 else 1.0
+		if tela and randf() < 0.03:
+			tela.respinga(get_global_transform_with_canvas() * hip, 0.5)
+		for _i in range(6):
+			var dir := bunda.rotated(randf_range(-0.4, 0.4) + rotation)
+			var vel := dir * randf_range(380.0, 820.0) * forca + Vector2(0, -120)
+			var cor := Color(0.44, 0.25, 0.09).lerp(Color(0.26, 0.14, 0.05), randf())
+			manchas.gota(origem, vel, randf_range(2.0, 5.0), cor, randf_range(1.5, 3.0))
+
+## Pose da queda no tempo atual: quadril, ombro, cabeça, mãos e pés (locais),
+## mais a rotação do corpo inteiro enquanto voa.
+func _calcula_pose() -> void:
+	var t := fail_timer
+	var w := sin(t * 16.0)
+	var hip := Vector2(0, 8)
+	var sh := Vector2(8, -22)
+	var fb := Vector2(-10, 50)
+	var ff := Vector2(10, 50)
+	var hb := Vector2.ZERO
+	var hf := Vector2.ZERO
+	var no_ar := not grounded
+	match fail_kind:
+		"tropeco", "code_brown":
+			if fail_kind == "code_brown" and t < _jato().x:
+				# Trava, pernas cruzadas, mãos no bumbum, tremendo inteira.
+				var tremor := sin(t * 70.0) * 1.2
+				hip = Vector2(tremor, 16)
+				sh = hip + Vector2(6 + tremor, -30)
+				fb = Vector2(-9, 50)
+				ff = Vector2(9, 50)
+				hb = hip + Vector2(-11, 0)
+				hf = hip + Vector2(-9, 4)
+				rotation = 0.0
+			elif no_ar:
+				# Mergulho de super-herói, braços para a frente.
+				rotation = lerp_angle(rotation, 1.25, 0.18)
+				hip = Vector2(0, 10)
+				sh = hip + Vector2(4, -32)
+				fb = hip + Vector2(-6, 40)
+				ff = hip + Vector2(6, 36)
+				hb = sh + Vector2(6, -20)
+				hf = sh + Vector2(10, -18)
+			else:
+				# De cara na areia, bunda para cima, pernas esperneando.
+				hip = Vector2(0, 22)
+				sh = Vector2(27, 42)
+				fb = Vector2(-12, 50)
+				ff = Vector2(-22 + w * 6.0, 28 + w * 5.0)
+				hb = sh + Vector2(12, 8)
+				hf = sh + Vector2(-2, 9)
+		"cachorro":
+			if no_ar:
+				# Cambalhota encolhida, girando para a frente.
+				rotation = t * 7.2
+				hip = Vector2(0, 14)
+				sh = hip + Vector2(10, -26)
+				fb = hip + Vector2(16, 10)
+				ff = hip + Vector2(20, 6)
+				hb = hip + Vector2(18, 8)
+				hf = hip + Vector2(22, 4)
+			else:
+				# Sentada na areia, pernas em V para o alto, braços abanando.
+				hip = Vector2(0, 44)
+				sh = hip + Vector2(-10, -30)
+				fb = hip + Vector2(22 + w * 3.0, -32)
+				ff = hip + Vector2(32, -24 - w * 3.0)
+				hb = sh + Vector2(-14, 24)
+				hf = sh + Vector2(18 + w * 6.0, -16 + w * 6.0)
+		"banhista":
+			if no_ar:
+				# Estrela no ar, dando voltas.
+				rotation = t * 8.5
+				hip = Vector2(0, 8)
+				sh = hip + Vector2(0, -32)
+				fb = hip + Vector2(-22, 34)
+				ff = hip + Vector2(22, 34)
+				hb = sh + Vector2(-26, -6)
+				hf = sh + Vector2(26, -6)
+			else:
+				# Escorpião: de bruços, deslizando, pés sobre as costas.
+				hip = Vector2(0, 41)
+				sh = Vector2(32, 43)
+				fb = hip + Vector2(6, -24)
+				ff = hip + Vector2(12 + w * 2.0, -30)
+				hb = sh + Vector2(16, 5)
+				hf = sh + Vector2(12, 7)
+		"gaivota":
+			if no_ar:
+				# Tombando para trás, braços em hélice.
+				rotation = lerp_angle(rotation, -1.4, 0.12)
+				hip = Vector2(0, 8)
+				sh = hip + Vector2(-2, -32)
+				fb = hip + Vector2(10, 40)
+				ff = hip + Vector2(18, 30)
+				hb = sh + Vector2(cos(t * 20.0) * 18.0, sin(t * 20.0) * 18.0)
+				hf = sh + Vector2(cos(t * 20.0 + PI) * 18.0, sin(t * 20.0 + PI) * 18.0)
+			else:
+				# De costas, pedalando no ar.
+				hip = Vector2(0, 42)
+				sh = hip + Vector2(-31, 4)
+				var c := cos(t * 14.0)
+				var s := sin(t * 14.0)
+				ff = hip + Vector2(10 + c * 7.0, -32 + s * 7.0)
+				fb = hip + Vector2(6 - c * 7.0, -30 - s * 7.0)
+				hb = sh + Vector2(-4, -18 + w * 4.0)
+				hf = sh + Vector2(12, -20 - w * 4.0)
+	var u := (sh - hip).normalized()
+	var n := Vector2(-u.y, u.x)
+	pose = {"hip": hip, "sh": sh, "hd": sh + u * 11.0 + n * 1.5, "fb": fb, "ff": ff, "hb": hb, "hf": hf}
+	head_ang = u.angle() + PI * 0.5
 
 func _update_hair_physics(delta: float) -> void:
 	var root_global = to_global(_get_head_pos() + Vector2(-HEAD_RADIUS * 0.95, -5.0))
@@ -297,21 +501,21 @@ func _update_hair_physics(delta: float) -> void:
 				hair_points[i + 1] -= corr
 
 func _get_hip_pos() -> Vector2:
-	if current_state == State.TRIPPING_FAIL:
-		return Vector2(0, lerp(8.0, 28.0, clamp(fail_timer * 3.8, 0.0, 1.0)))
+	if current_state == State.TRIPPING_FAIL and not pose.is_empty():
+		return pose["hip"]
 	return Vector2(0, 8.0 + bob_offset).lerp(Vector2(-4, 41), slide_k)
 
 func _get_shoulder_pos() -> Vector2:
 	var hip = _get_hip_pos()
-	if current_state == State.TRIPPING_FAIL:
-		return hip.lerp(hip + Vector2(TORSO_LEN, 16.0), clamp(fail_timer * 3.8, 0.0, 1.0))
+	if current_state == State.TRIPPING_FAIL and not pose.is_empty():
+		return pose["sh"]
 	var reto = hip + Vector2(sin(lean_angle) * TORSO_LEN, -cos(lean_angle) * TORSO_LEN)
 	return reto.lerp(hip + Vector2(-29, -13), slide_k)
 
 func _get_head_pos() -> Vector2:
 	var shoulder = _get_shoulder_pos()
-	if current_state == State.TRIPPING_FAIL:
-		return shoulder + Vector2(9.0, 2.0)
+	if current_state == State.TRIPPING_FAIL and not pose.is_empty():
+		return pose["hd"]
 	return shoulder + Vector2(sin(lean_angle * 0.5) * 11.0, -11.0).lerp(Vector2(-3, -9), slide_k)
 
 func _solve_ik(root: Vector2, target: Vector2, la: float, lb: float, bend: float) -> Vector2:
@@ -351,17 +555,18 @@ func _draw() -> void:
 		ff = Vector2(6, 50.0)
 		hb = sh + Vector2(1, 21)
 		hf = sh + Vector2(4, 21 + sin(anim_t * 2.4))
-	elif current_state == State.TRIPPING_FAIL:
-		fb = Vector2(-24, 50.0)
-		ff = Vector2(-16, 50.0)
-		hb = sh + Vector2(15, 6)
-		hf = sh + Vector2(19, 6)
+	elif current_state == State.TRIPPING_FAIL and not pose.is_empty():
+		fb = pose["fb"]
+		ff = pose["ff"]
+		hb = pose["hb"]
+		hf = pose["hf"]
 	if slide_k > 0.0:
 		fb = fb.lerp(hip + Vector2(31, 7), slide_k)
 		ff = ff.lerp(hip + Vector2(42, 5), slide_k)
 		hb = hb.lerp(sh + Vector2(-9, 17), slide_k)
 		hf = hf.lerp(sh + Vector2(24, -2), slide_k)
-	_draw_shadow()
+	if absf(rotation) < 0.15:
+		_draw_shadow()
 	_draw_arm(sh + Vector2(2, 1), hb, skin_color.darkened(0.2))
 	_draw_leg(hip + Vector2(1.5, 0.5), fb, true)
 	_draw_hair()
@@ -477,6 +682,16 @@ func _draw_torso(hip: Vector2, sh: Vector2) -> void:
 	draw_line(p.call(-4.0, 0.9), p.call(-2.6, 1.04), top_color, 2.4)
 	draw_line(p.call(4.2, 0.9), p.call(2.8, 1.03), top_color, 2.4)
 	draw_polyline(PackedVector2Array([p.call(-5.4, 0.36), p.call(-5.9, 0.66), p.call(-6.0, 0.88)]), Color(CONTRALUZ, 0.6), 1.0)
+	# Busto, coberto pela regata, balançando na mola.
+	var b: Vector2 = p.call(7.2, 0.69) + u * bust_y * 1.6 + n * absf(bust_y) * 0.3
+	var base_b: Vector2 = p.call(4.0, 0.69)
+	draw_colored_polygon(_smooth(PackedVector2Array([
+		base_b + u * 5.4, b + u * 4.2 + n * 1.0, b + n * 3.6, b - u * 3.4 + n * 2.0,
+		b - u * 4.8 - n * 0.6, base_b - u * 5.2])), top_color)
+	draw_colored_polygon(_smooth(PackedVector2Array([
+		b - u * 1.4 + n * 3.0, b - u * 3.8 + n * 1.6, b - u * 4.6 - n * 0.4, base_b - u * 4.0, b - u * 2.2])), top_color.darkened(0.16))
+	draw_line(b + u * 2.4 + n * 0.6, b + u * 0.6 + n * 2.6, Color(1, 1, 1, 0.9), 1.1)
+	draw_line(b - u * 4.6 - n * 0.4, base_b - u * 5.0, shorts_color, 1.6)
 
 
 func _blinking() -> bool:
@@ -487,7 +702,7 @@ func _draw_head(hd: Vector2) -> void:
 	var fail = current_state == State.TRIPPING_FAIL
 	var medo = 1.0 if fail else clamp((panic_level - 0.2) / 0.8, 0.0, 1.0)
 	_seg(_get_shoulder_pos(), hd + Vector2(0, 5), 3.3, 3.0, skin_color.darkened(0.18))
-	var ang = 0.35 if fail else sin(walk_cycle) * 0.03
+	var ang = head_ang if fail else sin(walk_cycle) * 0.03
 	draw_set_transform(hd, ang, Vector2(0.94, 0.94))
 	# Nuca
 	draw_circle(Vector2(-2.0, -1.6), 11.6, hair_base_color)

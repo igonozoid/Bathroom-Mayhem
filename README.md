@@ -63,11 +63,15 @@ Chegar ao trono é vitória. Tropeçar é um espetáculo para a praia inteira.
 
 Luana corre sozinha para a direita. Você cuida do resto, com uma mão:
 
-- **Pulo** — toque curto para um pulo baixo; segure para ir mais alto.
+- **Pulo** — arraste para cima; segure o dedo para ir mais alto.
 - **Deslize** — arraste para baixo para passar sob a gaivota. No ar, o gesto derruba Luana e o
   deslize começa assim que ela toca o chão.
-- **Alívio controlado** — toque duplo: −24 de pressão, mas custa dignidade e espanta banhistas e
-  gaivotas por perto (cada um conta como caos). Recarrega em 3 segundos.
+- **Peido de alívio** — toque duplo (sem pular junto): −24 de pressão, mas custa dignidade e
+  espanta banhistas e gaivotas por perto (cada um conta como caos). Recarrega em 3 segundos.
+- **Cada tombo é um tombo** — o castelo faz Luana cair de cara com a bunda para cima; o cachorro
+  vira uma cambalhota que termina sentada de pernas para o ar; o banhista a lança girando como
+  estrela até um escorpião na areia; a gaivota a derruba de costas pedalando; e no **CODE BROWN**
+  ela trava de pernas cruzadas antes de explodir. Sempre com jato, gritos, vômito e choro em volta.
 - **Pressão** — começa em 16 e sobe sem parar: CALMA → PRESSÃO → URGENTE → PÂNICO → CODE BROWN.
   Em 100, Luana cai.
 - **Itens** — papel higiênico (−4) e água de coco (−12) ajudam; café (+14) é péssima ideia.
@@ -78,18 +82,27 @@ Luana corre sozinha para a direita. Você cuida do resto, com uma mão:
 
 | Ação | Toque (celular) | Teclado |
 |---|---|---|
-| Pular (segure: mais alto) | toque | **Espaço** ou **↑** |
+| Pular (segure: mais alto) | arrastar para cima | **Espaço** ou **↑** |
 | Deslizar | arrastar para baixo | **↓** |
-| Alívio controlado | toque duplo | **F** |
+| Peido de alívio | toque duplo | **F** |
+| Pausa | botão **II** ou "voltar" do Android | **Esc** ou **P** |
 | Tentar de novo | toque na tela de fim | **R** |
 
-O mouse funciona como toque no computador.
+O mouse funciona como toque no computador. O menu tem **Configurações** (volume da música e dos
+efeitos, efeitos de tela, partículas e vibração do celular, apagar o recorde), e a **pausa** tem
+continuar, recomeçar, configurações e voltar ao menu. O jogo pausa sozinho se o celular sai do app.
+
+### No alto da tela
+
+A **barra de pressão** é grossa, listrada e anda; muda de cor a cada estágio, cresce quando sobe de
+estágio, brilha e treme quando aperta, com uma barriguinha aflita ao lado. Embaixo dela, o
+**mapa de avanço** mostra a praia até o WC, Luana andando e a bandeirinha do seu recorde.
 
 ### Visual
 
 Tudo é desenhado por código, sem nenhuma imagem pronta — a mesma linguagem visual de
 [IRONVEIL](https://github.com/igonozoid/ironveil) e [HollowVeil](https://github.com/igonozoid/hollowveil).
-A praia ao entardecer é feita de camadas com parallax (céu, nuvens, ilhas e cidade, mar com o
+A praia na hora dourada é feita de camadas com parallax (céu, nuvens, ilhas e cidade, mar com o
 reflexo do sol, areia, capim em primeiro plano), com **luz 2D dinâmica** nos postes e quiosques e
 pós-processamento de brilho, gradação de cor, vinheta e grão. O jogo roda em 360×640, ampliado com
 pixel visível.
@@ -98,17 +111,19 @@ Os perigos à frente se destacam com um anel vermelho pulsando no chão e uma pl
 gaivota entra alta, contra o céu, e mergulha em curva até a altura da cabeça, com a sombra
 marcando no chão por onde vai passar.
 
-Quando Luana cai, as gotas voam, mancham a areia e respingam nos banhistas — que correm, vomitam ou
-choram.
+Quando Luana cai, as gotas voam, mancham a areia, respingam nos banhistas — que correm, vomitam ou
+choram — e grudam na tela, escorrendo como o sangue do IRONVEIL. Poeira nas quedas e nos pousos,
+estrelinhas na cabeça, brilho ao pegar itens e uma nuvem verde no peido.
 
 ### Som
 
 Também todo gerado por código, sem nenhum arquivo de áudio: uma trilha praiana em loop
 (ukulele, baixo, steel drum e percussão) que fica abafada no menu, **acelera com a pressão** e
 freia como uma fita quando Luana cai; ondas do mar ao fundo; e efeitos para cada coisa — pulo,
-deslize, papel, água de coco, café, a gaivota grasnando, a barriga roncando, o coração disparando
-perto do limite, o alívio controlado (sim, aquele som), a queda, a fanfarra e a descarga da vitória.
-O som liga e desliga no menu.
+deslize, papel, água de coco, café, a barriga roncando, o coração disparando perto do limite, o
+peido (de verdade), a queda com grito, o jato jorrando, a fanfarra e a descarga da vitória. Quem
+aparece se anuncia: a gaivota grasna, o cachorro late "au-au", o banhista ronca, as pessoas dizem
+"yep!" — e no desastre gritam, vomitam e choram.
 
 ## ⬇️ Instalar
 
@@ -149,8 +164,10 @@ Ou abra o Godot, clique em **Importar** e escolha `project.godot`.
 | `manchas.gd` | gotas e manchas que ficam na areia |
 | `placar.gd` | HUD, recorde e tela de fim |
 | `menu.gd` | abertura, menu e tutorial |
+| `ui/` | estilo da interface, configurações e pausa |
+| `config.gd` | configurações salvas do jogador |
 | `audio/som.gd` | trilha, ondas e efeitos sonoros, todos sintetizados por código |
-| `gfx/` | luz 2D, pós-processamento (shader do HollowVeil), emblema e logo |
+| `gfx/` | luz 2D, pós-processamento (do HollowVeil), respingos na tela e partículas (do IRONVEIL), barra de pressão, emblema e logo |
 | `fontes/` | Noto Serif Display Black, do logo (SIL OFL 1.1) |
 | `icones/` | ícone do jogo, gerado a partir do emblema |
 | `docs/itch/` | página do itch.io: textos, imagens e o script que as monta |

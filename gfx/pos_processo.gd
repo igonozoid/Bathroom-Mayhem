@@ -16,15 +16,15 @@ func _ready() -> void:
 	rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	mat = ShaderMaterial.new()
 	mat.shader = SHADER
-	mat.set_shader_parameter("shadow_tint", Color(0.46, 0.36, 0.58))
-	mat.set_shader_parameter("highlight_tint", Color(1.0, 0.86, 0.66))
-	mat.set_shader_parameter("grade_amount", 0.4)
+	mat.set_shader_parameter("shadow_tint", Color(0.55, 0.55, 0.75))
+	mat.set_shader_parameter("highlight_tint", Color(1.0, 0.92, 0.78))
+	mat.set_shader_parameter("grade_amount", 0.22)
 	mat.set_shader_parameter("contrast", 1.08)
-	mat.set_shader_parameter("saturation", 1.08)
-	mat.set_shader_parameter("bloom_threshold", 0.62)
-	mat.set_shader_parameter("bloom_strength", 0.5)
-	mat.set_shader_parameter("vignette", 0.42)
-	mat.set_shader_parameter("grain", 0.028)
+	mat.set_shader_parameter("saturation", 1.18)
+	mat.set_shader_parameter("bloom_threshold", 0.8)
+	mat.set_shader_parameter("bloom_strength", 0.3)
+	mat.set_shader_parameter("vignette", 0.2)
+	mat.set_shader_parameter("grain", 0.012)
 	rect.material = mat
 	add_child(rect)
 	if luana:
@@ -32,6 +32,7 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	visible = Config.efeitos_tela
 	choque = maxf(0.0, choque - delta * 1.6)
 	mat.set_shader_parameter("shock", choque)
 	mat.set_shader_parameter("flash", choque * 0.12)
